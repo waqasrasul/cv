@@ -314,6 +314,42 @@
  .thumb .thumb-orbit,.thumb .thumb-orbit:before,.thumb .thumb-orbit:after{animation:none!important;transform:none!important}
 }
 
+
+/* Continuous atmospheric flow layer: soft-edged motion beneath each motif. */
+.thumb{--flow-a:rgba(92,214,221,.34);--flow-b:rgba(156,153,255,.26);--flow-c:rgba(115,224,190,.22)}
+.thumb-flow{position:absolute;inset:-22% -12%;z-index:0;pointer-events:none;overflow:visible;opacity:.9;filter:saturate(1.15)}
+.thumb-flow i{position:absolute;display:block;width:68%;height:78%;border-radius:58% 42% 63% 37% / 44% 58% 42% 56%;filter:blur(19px);mix-blend-mode:screen;will-change:transform,border-radius,opacity}
+.thumb-flow i:first-child{left:5%;top:12%;background:radial-gradient(ellipse at 45% 48%,var(--flow-a) 0%,rgba(92,214,221,.13) 43%,transparent 72%);animation:ambient-current-a 6.4s ease-in-out infinite alternate}
+.thumb-flow i:last-child{right:0;top:5%;width:62%;height:84%;background:radial-gradient(ellipse at 48% 52%,var(--flow-b) 0%,rgba(156,153,255,.11) 46%,transparent 74%);animation:ambient-current-b 7.2s ease-in-out infinite alternate}
+@keyframes ambient-current-a{
+  0%{transform:translate3d(-5%,-3%,0) rotate(-8deg) scale(.88);border-radius:58% 42% 63% 37% / 44% 58% 42% 56%;opacity:.62}
+  50%{transform:translate3d(7%,4%,0) rotate(12deg) scale(1.08);border-radius:38% 62% 42% 58% / 58% 39% 61% 42%;opacity:1}
+  100%{transform:translate3d(1%,-5%,0) rotate(24deg) scale(.96);border-radius:66% 34% 55% 45% / 38% 62% 38% 62%;opacity:.78}
+}
+@keyframes ambient-current-b{
+  0%{transform:translate3d(6%,5%,0) rotate(18deg) scale(1.04);border-radius:42% 58% 37% 63% / 58% 42% 58% 42%;opacity:.55}
+  50%{transform:translate3d(-8%,-4%,0) rotate(-13deg) scale(.86);border-radius:62% 38% 59% 41% / 39% 61% 39% 61%;opacity:.92}
+  100%{transform:translate3d(-2%,6%,0) rotate(-26deg) scale(1.1);border-radius:35% 65% 44% 56% / 63% 37% 63% 37%;opacity:.7}
+}
+/* Feather the technical motifs so their edges dissolve into the thumbnail. */
+.thumb .thumb-orbit{
+  z-index:1!important;opacity:.78!important;filter:blur(.55px) drop-shadow(0 0 13px rgba(143,218,235,.15))!important;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 43%,rgba(0,0,0,.82) 64%,transparent 100%)!important;
+  mask-image:radial-gradient(ellipse at center,#000 43%,rgba(0,0,0,.82) 64%,transparent 100%)!important;
+}
+.thumb .thumb-orbit:before,.thumb .thumb-orbit:after{
+  filter:blur(.8px)!important;opacity:.86!important;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 42%,transparent 100%)!important;
+  mask-image:radial-gradient(ellipse at center,#000 42%,transparent 100%)!important;
+}
+.thumb .thumb-grid{z-index:0;opacity:.13!important;mask-image:radial-gradient(ellipse at 72% 50%,#000 0%,transparent 76%)!important}
+.thumb .thumb-content,.thumb .thumb-mark{z-index:2!important}
+.thumb.in-view .thumb-flow i{animation-play-state:running!important}
+.thumb:not(.in-view) .thumb-flow i{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+ .thumb .thumb-flow i{animation:none!important}
+}
+
 </style></head><body>
 <p class="back"><a href="../">← Back to CV home</a></p><p class="eyebrow">Selected work · 11 repositories</p><h1>Technical &amp; Computational Project Portfolio</h1>
 <p class="intro">A cross-disciplinary portfolio spanning scientific computing, numerical simulation, interactive web applications, AI-assisted engineering, automation and research communication. The examples below are drawn from the projects themselves, with live public demonstrations where available.</p>
@@ -382,6 +418,15 @@
         openPrompt(tile);
       }
     });
+    var flowLayer=document.createElement('div');
+    flowLayer.className='thumb-flow';
+    flowLayer.setAttribute('aria-hidden','true');
+    var flowA=document.createElement('i');
+    var flowB=document.createElement('i');
+    flowLayer.appendChild(flowA);
+    flowLayer.appendChild(flowB);
+    var orbit=tile.querySelector('.thumb-orbit');
+    tile.insertBefore(flowLayer,orbit||tile.firstChild);
     tile.classList.add('scroll-tile');
   });
   var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
