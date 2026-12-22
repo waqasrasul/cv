@@ -35,6 +35,30 @@
 .thumb.skill-ai .thumb-orbit{border-radius:24px;transform:rotate(45deg) scale(.78)}
 .thumb.skill-track2 .thumb-orbit{width:146px;height:95px;top:55px;border-radius:50%;border-style:dashed;transform:rotate(-20deg)}
 .thumb.skill-track1 .thumb-orbit{width:118px;height:150px;top:28px;border-radius:10px;transform:rotate(12deg);box-shadow:9px 0 0 -2px rgba(255,255,255,.13),18px 0 0 -4px rgba(255,255,255,.1)}
+
+/* Calm, consistent geometry: distinct motifs without distorted or clipped polygons. */
+.thumb .thumb-orbit{width:132px;height:132px;right:34px;top:39px;border-radius:50%;clip-path:none!important;transform:none!important;animation:orbit-drift 8s ease-in-out infinite alternate;transform-origin:50% 50%}
+.thumb .thumb-orbit:before{inset:17px -10px;border-radius:50%;transform:rotate(42deg)}
+.thumb .thumb-orbit:after{inset:-10px 17px;border-radius:50%;transform:rotate(-42deg)}
+.thumb-fluid .thumb-orbit{border-radius:50%;animation:orbit-drift 9s ease-in-out infinite alternate}
+.thumb-publications .thumb-orbit,.thumb.skill-interface .thumb-orbit,.thumb.skill-browser .thumb-orbit,.thumb-track1 .thumb-orbit{width:112px;height:140px;right:42px;top:34px;border-radius:14px;animation:card-float 7s ease-in-out infinite alternate}
+.thumb-benchmark .thumb-orbit,.thumb-emblem .thumb-orbit,.thumb-system .thumb-orbit{width:128px;height:128px;border-radius:28px;clip-path:none!important;animation:soft-turn 12s ease-in-out infinite alternate}
+.thumb-qibla .thumb-orbit,.thumb.skill-map .thumb-orbit{width:128px;height:128px;border-radius:50%;animation:orbit-drift 10s ease-in-out infinite alternate}
+.thumb-currency .thumb-orbit,.thumb.skill-stability .thumb-orbit,.thumb-nonlinear .thumb-orbit,.thumb.skill-nonlinear .thumb-orbit,.thumb-quantum .thumb-orbit,.thumb-gpu .thumb-orbit,.thumb-track2 .thumb-orbit{width:132px;height:132px;border-radius:50%;clip-path:none!important;animation:soft-pulse 6s ease-in-out infinite}
+.thumb-diagnostic .thumb-orbit,.thumb-trader .thumb-orbit{width:124px;height:124px;border-radius:26px;clip-path:none!important;animation:soft-turn 14s ease-in-out infinite alternate}
+.thumb-track .thumb-orbit{width:110px;height:138px;border-radius:14px;transform:none!important;animation:card-float 8s ease-in-out infinite alternate}
+.thumb-waves .thumb-orbit,.thumb.skill-waves .thumb-orbit,.thumb-convection .thumb-orbit,.thumb.skill-convection .thumb-orbit{width:154px;height:94px;right:24px;top:58px;border-radius:50%;animation:wave-drift 7s ease-in-out infinite alternate}
+.thumb.skill-ai .thumb-orbit{border-radius:26px;animation:soft-pulse 6s ease-in-out infinite}
+.thumb.skill-track2 .thumb-orbit{width:146px;height:92px;border-radius:50%;animation:wave-drift 8s ease-in-out infinite alternate}
+.thumb[data-thumb-action]{cursor:pointer;touch-action:manipulation}
+.thumb[data-thumb-action]:hover .thumb-orbit,.thumb[data-thumb-action]:focus-visible .thumb-orbit{box-shadow:0 0 0 12px rgba(255,255,255,.055),0 0 28px rgba(160,225,245,.18)}
+.thumb[data-thumb-action]:focus-visible{outline:3px solid #5ab5dc;outline-offset:3px}
+@keyframes orbit-drift{from{translate:0 -3px;scale:.97}to{translate:0 4px;scale:1.03}}
+@keyframes card-float{from{translate:0 3px;rotate:-2deg}to{translate:0 -4px;rotate:2deg}}
+@keyframes soft-turn{from{rotate:-5deg}to{rotate:5deg}}
+@keyframes soft-pulse{0%,100%{scale:.97;opacity:.78}50%{scale:1.035;opacity:1}}
+@keyframes wave-drift{from{translate:-3px 2px;scaleX(.96)}to{translate:4px -2px;scaleX(1.04)}}
+@media(prefers-reduced-motion:reduce){.thumb .thumb-orbit,.thumb .thumb-orbit:before,.thumb .thumb-orbit:after{animation:none!important}}
 </style></head><body><p class="back"><a href="../">← Back to CV home</a></p><p class="eyebrow">Skills demonstrated through project work</p><h1>Technical Skills</h1><p class="intro">A practical skills overview, connecting tools and methods to examples in the software, computational research and automation repositories.</p>
 <h2>Web development &amp; front-end engineering</h2><p>HTML5, semantic markup, accessibility, CSS3, responsive layouts, modern CSS, cross-browser compatibility, JavaScript, asynchronous programming, React and TypeScript.</p><div class="grid">
 <article class="card"><div class="thumb thumb-emblem skill-interface" data-thumb-action="navigate" data-thumb-href="https://waqasrasul.github.io/emblem-editor/emblem_editor_v17.html" tabindex="0" role="link" aria-label="Interactive interfaces project thumbnail"><div class="thumb-grid"></div><div class="thumb-orbit"></div><div class="thumb-content"><span class="thumb-kicker">WEB ENGINEERING</span><strong>Interactive interfaces</strong><span>Responsive UI engineering · component systems</span></div><div class="thumb-mark">EMBLEM</div></div><div class="body"><h3>Interactive interfaces</h3><p>Single-page browser applications, responsive layouts, touch and mouse interactions, stateful controls and browser-native APIs.</p><p><span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">JavaScript</span><span class="pill">React</span><span class="pill">TypeScript</span></p><div class="links"><a href="https://waqasrasul.github.io/emblem-editor/emblem_editor_v17.html" target="_blank" rel="noopener">Open application</a></div></div></article>
@@ -49,25 +73,42 @@
 <h2>AI evaluation &amp; software quality</h2><div class="thumb thumb-diagnostic skill-ai" data-thumb-action="access"  tabindex="0" role="link" aria-label="Diagnostic Assistant project thumbnail"><div class="thumb-grid"></div><div class="thumb-orbit"></div><div class="thumb-content"><span class="thumb-kicker">PRIVATE APPLICATION</span><strong>Diagnostic Assistant</strong><span>Capture · scrub · inspect · review</span></div><div class="thumb-mark">DIAGNOSTIC</div></div><p>LLM evaluation and RLHF, mathematical reasoning verification, STEM assessment, code review, debugging, browser diagnostics, privacy-aware review capture and human-in-the-loop AI proposals.</p><div class="note">The diagnostic assistant scrubs sensitive information from review records and uses read-only repository context. Model-generated changes are proposals for human assessment, not automatic commits.</div>
 <h2>Automation, tooling &amp; platforms</h2><div class="grid"><div class="thumb thumb-track skill-track2" data-thumb-action="access"  tabindex="0" role="link" aria-label="Track 2 Watch project thumbnail"><div class="thumb-grid"></div><div class="thumb-orbit"></div><div class="thumb-content"><span class="thumb-kicker">AUTOMATION</span><strong>Track 2 Watch</strong><span>Scheduled checks · upstream change alerts</span></div><div class="thumb-mark">TRACK</div></div><div class="thumb thumb-track skill-track1" data-thumb-action="access"  tabindex="0" role="link" aria-label="Track 1 OSS Plan project thumbnail"><div class="thumb-grid"></div><div class="thumb-orbit"></div><div class="thumb-content"><span class="thumb-kicker">PLATFORM TOOLING</span><strong>Track 1 OSS Plan</strong><span>Contribution roadmap · release workflow</span></div><div class="thumb-mark">TRACK</div></div></div><p>Bash, Linux, Termux, SSH, Git, GitHub, GitHub Actions, FFmpeg, faster-whisper, workflow orchestration, scheduled validation, monitoring and deployment support.</p>
 <h2>Additional strengths</h2><p>Technical writing, reproducible research, research communication, cross-disciplinary problem solving and Aether Generalist.</p>
-<footer>Skills are described in relation to documented project work. Public demonstrations are linked where available; private tools are available by request.</footer><dialog id="access-dialog" style="max-width:440px;border:1px solid #ccd;border-radius:12px;padding:24px"><h2>Access restricted</h2><p>This application or workflow is not publicly accessible. Please use the portfolio contact details to request access.</p><form method="dialog"><button>Close</button></form></dialog>
+<footer>Skills are described in relation to documented project work. Public demonstrations are linked where available; private tools are available by request.</footer><p class="copyright">© 2026 Waqas Rasul. All rights reserved.</p><dialog id="tile-confirm-dialog" style="max-width:440px;width:calc(100% - 32px);border:1px solid #ccd;border-radius:14px;padding:24px;color:#18212b"><h2 id="tile-confirm-title" style="margin-top:0">Open this area?</h2><p id="tile-confirm-message">You selected this tile. Continue if you want to open the linked page.</p><div style="display:flex;gap:10px;justify-content:flex-end"><form method="dialog"><button type="submit">Cancel</button></form><button id="tile-confirm-open" type="button">Continue to page</button></div></dialog><dialog id="access-dialog" style="max-width:440px;border:1px solid #ccd;border-radius:12px;padding:24px"><h2>Access restricted</h2><p>This application or workflow is not publicly accessible. Please use the portfolio contact details to request access.</p><form method="dialog"><button>Close</button></form></dialog>
+
 <script>
 (function(){
-  function activate(tile){
-    tile.classList.add('is-active');
-    window.setTimeout(function(){tile.classList.remove('is-active');},650);
+  var pendingTile=null;
+  var dialog=document.getElementById('tile-confirm-dialog');
+  var titleNode=document.getElementById('tile-confirm-title');
+  var messageNode=document.getElementById('tile-confirm-message');
+  var openButton=document.getElementById('tile-confirm-open');
+  function openPrompt(tile){
+    pendingTile=tile;
+    var title=(tile.querySelector('.thumb-content strong')||{}).textContent||'this area';
+    titleNode.textContent='Open '+title+'?';
+    messageNode.textContent='You selected this tile. Tap “Continue” if you want to open the linked page.';
+    openButton.textContent='Continue to page';
+    dialog.showModal();
+  }
+  document.querySelectorAll('.thumb[data-thumb-action]').forEach(function(tile){
+    tile.addEventListener('click',function(){openPrompt(tile);});
+    tile.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();openPrompt(tile);}
+    });
+  });
+  openButton.addEventListener('click',function(){
+    if(!pendingTile)return;
+    var tile=pendingTile;
+    pendingTile=null;
+    dialog.close();
     if(tile.dataset.thumbAction==='access'){
-      var dialog=document.getElementById('access-dialog');
-      if(dialog && typeof dialog.showModal==='function') dialog.showModal();
+      var access=document.getElementById('access-dialog');
+      if(access)access.showModal();
       return;
     }
     var href=tile.dataset.thumbHref;
-    if(href) window.setTimeout(function(){window.location.href=href;},210);
-  }
-  document.querySelectorAll('.thumb[data-thumb-action]').forEach(function(tile){
-    tile.addEventListener('click',function(){activate(tile);});
-    tile.addEventListener('keydown',function(e){
-      if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(tile);}
-    });
+    if(href)window.location.href=href;
   });
+  dialog.addEventListener('close',function(){pendingTile=null;});
 })();
 </script></body></html>
