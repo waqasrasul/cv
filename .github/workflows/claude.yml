@@ -1,0 +1,39 @@
+name: Claude Code Assistant
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+
+jobs:
+  claude:
+    # Only run when a human explicitly invokes Claude. The official action
+    # performs its own authorization checks; repository permissions are
+    # deliberately limited to the operations needed for code collaboration.
+    if: |
+      (
+        github.event_name == 'issue_comment' &&
+        contains(github.event.comment.body, '@claude')
+      ) ||
+      (
+        github.event_name == 'pull_request_review_comment' &&
+        contains(github.event.comment.body, '@claude')
+      )
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Run Claude Code
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Follow the repository instructions in CLAUDE.md.
+            Read the relevant files before making changes.
+            Work only on the task explicitly requested in the triggering comment.
+            Preserve unrelated content and functionality.
+            Explain what you changed and report checks honestly.
+            Do not merge pull requests.
