@@ -1,0 +1,95 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+5 0 obj
+<< /Title (Waqas Rasul CV) >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2062 >>
+stream
+BT /F2 16 Tf 40 800 Td (Waqas Rasul) Tj /F1 8 Tf 0 -22 Td
+(APPLIED MATHEMATICIAN | SOFTWARE DEVELOPER | AI MODEL TRAINER & EVALUATOR | COMPUTATIONAL SCIENTIST) Tj 0 -14 Td
+(Nottingham, United Kingdom | waqasrasul123@gmail.com | linkedin.com/in/w-r-660a24a6) Tj 0 -14 Td
+(PROFILE) Tj 0 -14 Td
+(MSc Applied Mathematics and former Government Consultant with experience in software/front-end) Tj 0 -14 Td
+(development, AI model training and evaluation, computational science and scientific programming.) Tj 0 -14 Td
+(EXPERIENCE) Tj 0 -14 Td
+(AI Training Specialist & Mathematical / Code Evaluator | Independent / Remote | Ongoing) Tj 0 -14 Td
+(Evaluate LLM outputs across applied mathematics, fluid dynamics, numerical methods and scientific) Tj 0 -14 Td
+(Python. Design reasoning/code tests, reference solutions and quality rubrics.) Tj 0 -14 Td
+(Consultant - Public Sector & Government Advisory | Government Consultancy) Tj 0 -14 Td
+(Quantitative analysis, policy evaluation and technical reporting; translate complex findings into) Tj 0 -14 Td
+(auditable recommendations and apply quality and risk assurance.) Tj 0 -14 Td
+(TECHNICAL & COMPUTATIONAL PROJECTS) Tj 0 -14 Td
+(Fluid Research - Research portfolio covering internal-wave attractors, bifurcation/Lyapunov) Tj 0 -14 Td
+(analysis, water-wave dispersion, double-diffusive convection, particle dynamics and quantum work.) Tj 0 -14 Td
+(Salt-Finger Simulation - 2D double-diffusive convection solver and GPU benchmark suite; NumPy,) Tj 0 -14 Td
+(CuPy, pseudospectral methods and Colab automation.) Tj 0 -14 Td
+(Geodesic Qibla Navigation - Great Circle/Rhumb-line calculations, declination, device-orientation) Tj 0 -14 Td
+(sensor fusion and interactive Leaflet mapping.) Tj 0 -14 Td
+(Diagnostic Assistant - Browser diagnostics, performance signals, privacy scrubbing and human-) Tj 0 -14 Td
+(reviewed AI code-review proposals.) Tj 0 -14 Td
+(Lawful Trader - Self-hosted paper-trading engine, reconciliation/accounting and authenticated) Tj 0 -14 Td
+(view-only dashboard. Paper-trading mode only.) Tj 0 -14 Td
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 1691 >>
+stream
+BT /F2 16 Tf 40 800 Td (Waqas Rasul | CV continued) Tj /F1 8 Tf 0 -22 Td
+(Currency Tracker - Automated HTTPS, redirect and reachability checks for provider links; scheduled) Tj 0 -14 Td
+(GitHub Actions validation and browser-side stale-link suppression.) Tj 0 -14 Td
+(Emblem Editor - Touch-first vector designer with editable Bezier shapes, typography, snapping,) Tj 0 -14 Td
+(layers, undo and SVG/high-resolution PNG export.) Tj 0 -14 Td
+(My Publications - Reproducible applied mathematics studies on convection, internal-wave) Tj 0 -14 Td
+(attractors, thermohaline circulation and quantum computing.) Tj 0 -14 Td
+(System Config - Android configuration/app-control utility and Kotlin/Gradle release workflow.) Tj 0 -14 Td
+(Track 2 Watch - Read-only GitHub Actions monitor for upstream google-colab-cli changes.) Tj 0 -14 Td
+(Track 1 OSS Plan - Version-controlled open-source contribution plan and working rules.) Tj 0 -14 Td
+(TECHNICAL SKILLS) Tj 0 -14 Td
+(Web: HTML5, semantic markup, accessibility, CSS3, responsive design, JavaScript, React, TypeScript.) Tj 0 -14 Td
+(Scientific: Python, NumPy, SciPy, Matplotlib, ODE/PDE, spectral methods, dynamical systems,) Tj 0 -14 Td
+(fluid dynamics, spherical trigonometry and quantitative analysis.) Tj 0 -14 Td
+(AI: LLM evaluation/RLHF, mathematical reasoning verification, STEM assessment, code review.) Tj 0 -14 Td
+(Engineering: Bash, Linux, Termux, SSH, Git/GitHub, GitHub Actions, Leaflet, Web Sensor APIs,) Tj 0 -14 Td
+(FFmpeg, faster-whisper. Aether Generalist.) Tj 0 -14 Td
+(EDUCATION) Tj 0 -14 Td
+(MSc Applied Mathematics - University of Leeds \(2019\)) Tj 0 -14 Td
+(BSc Mathematics - Nottingham Trent University \(2016\)) Tj 0 -14 Td
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000203 00000 n 
+0000000266 00000 n 
+0000000311 00000 n 
+0000000447 00000 n 
+0000002561 00000 n 
+0000002697 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R /Info 5 0 R >>
+startxref
+4440
+%%EOF

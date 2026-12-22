@@ -1,0 +1,71 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+5 0 obj
+<< /Title (Waqas Rasul CV) >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2612 >>
+stream
+BT /F2 16 Tf 40 800 Td (Waqas Rasul) Tj /F1 8 Tf 0 -22 Td
+(APPLIED MATHEMATICIAN | SOFTWARE DEVELOPER | AI MODEL TRAINER & EVALUATOR) Tj 0 -14 Td
+(Nottingham, United Kingdom | waqasrasul123@gmail.com | linkedin.com/in/w-r-660a24a6) Tj 0 -14 Td
+(PROFILE) Tj 0 -14 Td
+(MSc Applied Mathematics and former Government Consultant. Software/front-end development,) Tj 0 -14 Td
+(AI model training and evaluation, computational science, numerical modelling and Python.) Tj 0 -14 Td
+(EXPERIENCE) Tj 0 -14 Td
+(AI Training Specialist & Mathematical / Code Evaluator | Independent / Remote | Ongoing) Tj 0 -14 Td
+(Evaluate LLM outputs in mathematics, fluid dynamics and scientific Python; design reasoning/code) Tj 0 -14 Td
+(tests, reference solutions and quality rubrics.) Tj 0 -14 Td
+(Consultant - Public Sector & Government Advisory | Government Consultancy) Tj 0 -14 Td
+(Quantitative analysis, policy evaluation and technical reporting; translate findings into) Tj 0 -14 Td
+(auditable recommendations and apply quality and risk assurance.) Tj 0 -14 Td
+(SELECTED TECHNICAL & COMPUTATIONAL PROJECTS) Tj 0 -14 Td
+(Fluid Research - Research portfolio: wave attractors, bifurcation, convection, water waves and) Tj 0 -14 Td
+(quantum computation. Python, NumPy, SciPy, JavaScript.) Tj 0 -14 Td
+(Salt-Finger Simulation - 2D double-diffusive convection solver and GPU benchmark testbed.) Tj 0 -14 Td
+(Python, NumPy, CuPy, pseudospectral methods and Colab automation.) Tj 0 -14 Td
+(Geodesic Qibla Navigation - Great Circle/Rhumb-line calculations, orientation sensors and) Tj 0 -14 Td
+(interactive mapping. JavaScript, Leaflet and Web Sensor APIs.) Tj 0 -14 Td
+(Diagnostic Assistant - Browser diagnostics, privacy scrubbing and human-reviewed AI code) Tj 0 -14 Td
+(review proposals. JavaScript, Python, browser APIs and GitHub.) Tj 0 -14 Td
+(Lawful Trader - Self-hosted paper-trading engine, reconciliation and view-only dashboard.) Tj 0 -14 Td
+(Python and Linux. Paper-trading mode only.) Tj 0 -14 Td
+(Currency Tracker & Emblem Editor - Provider-link validation and touch-first vector design.) Tj 0 -14 Td
+(JavaScript, HTML, CSS, SVG, Bézier graphics and GitHub Actions.) Tj 0 -14 Td
+(SKILLS & EDUCATION) Tj 0 -14 Td
+(HTML, CSS, JavaScript, React, TypeScript; Python, NumPy, SciPy, Matplotlib; ODE/PDE,) Tj 0 -14 Td
+(dynamical systems, fluid dynamics, spectral methods; LLM evaluation/RLHF, code review;) Tj 0 -14 Td
+(Bash, Linux, Git/GitHub, SSH, Leaflet, FFmpeg, faster-whisper. Aether Generalist.) Tj 0 -14 Td
+(MSc Applied Mathematics - University of Leeds \(2019\); BSc Mathematics - Nottingham Trent \(2016\)) Tj 0 -14 Td
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000203 00000 n 
+0000000260 00000 n 
+0000000305 00000 n 
+0000000441 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 5 0 R >>
+startxref
+3105
+%%EOF
