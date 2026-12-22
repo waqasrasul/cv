@@ -129,6 +129,191 @@
 #tile-confirm-dialog[open]{animation:quiet-dialog-in .16s ease-out}
 @media(prefers-reduced-motion:reduce){#tile-confirm-dialog[open]{animation:none}}
 
+
+/* Refined motion pass — clearer, faster, topic-specific visual systems. */
+.thumb .thumb-orbit{
+  width:138px!important;height:138px!important;right:30px!important;top:35px!important;
+  border:1.5px solid rgba(226,244,255,.62)!important;border-radius:50%!important;
+  background:transparent!important;box-shadow:0 0 0 9px rgba(255,255,255,.045),0 0 26px rgba(120,205,235,.10)!important;
+  animation:thumb-breathe 4.8s ease-in-out infinite alternate!important;
+}
+.thumb .thumb-orbit:before,.thumb .thumb-orbit:after{
+  content:"";display:block;pointer-events:none;
+}
+.thumb.in-view .thumb-orbit,.thumb.in-view .thumb-orbit:before,.thumb.in-view .thumb-orbit:after{animation-play-state:running!important}
+.thumb:not(.in-view) .thumb-orbit,.thumb:not(.in-view) .thumb-orbit:before,.thumb:not(.in-view) .thumb-orbit:after{animation-play-state:paused!important}
+@keyframes thumb-breathe{0%{transform:translate3d(0,4px,0) scale(.94) rotate(-5deg);opacity:.72}100%{transform:translate3d(0,-4px,0) scale(1.055) rotate(5deg);opacity:1}}
+/* Double-diffusive / salt-finger convection: two counter-moving fluid cells. */
+.thumb-convection .thumb-orbit,.thumb-benchmark .thumb-orbit,.thumb.skill-convection .thumb-orbit{
+  width:144px!important;height:112px!important;top:49px!important;border:0!important;border-radius:50%!important;
+  background:radial-gradient(ellipse at 30% 50%,rgba(93,220,184,.20) 0 19%,transparent 20%),
+             radial-gradient(ellipse at 70% 50%,rgba(115,190,245,.19) 0 19%,transparent 20%)!important;
+  box-shadow:inset 0 0 0 1px rgba(139,232,205,.65),inset 0 0 0 13px rgba(139,232,205,.07),0 0 0 9px rgba(139,232,205,.055)!important;
+  animation:convection-flow 3.8s ease-in-out infinite alternate!important;
+}
+.thumb-convection .thumb-orbit:before,.thumb-benchmark .thumb-orbit:before,.thumb.skill-convection .thumb-orbit:before{
+  inset:9px 34px!important;border:1px solid rgba(128,221,238,.82)!important;border-radius:50%!important;
+  transform:none!important;animation:cell-roll 4.2s linear infinite!important;
+}
+.thumb-convection .thumb-orbit:after,.thumb-benchmark .thumb-orbit:after,.thumb.skill-convection .thumb-orbit:after{
+  inset:22px 4px!important;border:1px dashed rgba(169,235,208,.7)!important;border-radius:50%!important;
+  transform:none!important;animation:cell-roll 5.1s linear infinite reverse!important;
+}
+@keyframes convection-flow{to{transform:translateY(-5px) scale(1.06);filter:brightness(1.2)}}
+@keyframes cell-roll{to{transform:rotate(360deg)}}
+/* Nonlinear systems: bifurcation branches and a moving state point, no stray lines. */
+.thumb-nonlinear .thumb-orbit,.thumb.skill-nonlinear .thumb-orbit{
+  width:144px!important;height:112px!important;top:48px!important;border:0!important;border-radius:0!important;
+  background:radial-gradient(circle,rgba(224,184,255,.95) 1.5px,transparent 2px) 0 0/12px 12px,
+             linear-gradient(90deg,transparent 49.5%,rgba(224,184,255,.28) 50%,transparent 50.5%)!important;
+  box-shadow:inset 0 -1px rgba(224,184,255,.6)!important;
+  animation:bifurcation-shift 3.9s ease-in-out infinite alternate!important;
+}
+.thumb-nonlinear .thumb-orbit:before,.thumb.skill-nonlinear .thumb-orbit:before{
+  inset:14px 4px 28px!important;border:2px solid rgba(223,181,255,.85)!important;border-color:rgba(223,181,255,.85) transparent transparent transparent!important;
+  border-radius:50% 50% 0 0!important;transform:none!important;animation:branch-open 3.4s ease-in-out infinite alternate!important;
+}
+.thumb-nonlinear .thumb-orbit:after,.thumb.skill-nonlinear .thumb-orbit:after{
+  inset:28px 4px 14px!important;border:2px solid rgba(156,204,255,.78)!important;border-color:transparent transparent rgba(156,204,255,.78) transparent!important;
+  border-radius:0 0 50% 50%!important;transform:none!important;animation:branch-open 3.4s ease-in-out infinite alternate-reverse!important;
+}
+@keyframes bifurcation-shift{to{transform:translateX(5px);filter:brightness(1.22)}}
+@keyframes branch-open{to{scale:1.08 .82;opacity:.7}}
+/* Wave dynamics: several visible travelling wave fronts. */
+.thumb-waves .thumb-orbit,.thumb.skill-waves .thumb-orbit{
+  width:154px!important;height:94px!important;top:58px!important;border:0!important;border-radius:50%!important;
+  background:repeating-radial-gradient(ellipse at 8% 50%,transparent 0 9px,rgba(111,222,240,.74) 10px 11px,transparent 12px 19px)!important;
+  box-shadow:none!important;animation:wave-travel 3.2s ease-in-out infinite alternate!important;
+}
+.thumb-waves .thumb-orbit:before,.thumb.skill-waves .thumb-orbit:before{
+  inset:17px -3px!important;border:1px solid rgba(153,235,247,.78)!important;border-radius:50%!important;
+  transform:none!important;animation:wave-ripple 2.7s ease-in-out infinite alternate!important;
+}
+.thumb-waves .thumb-orbit:after,.thumb.skill-waves .thumb-orbit:after{
+  inset:34px 10px!important;border:1px solid rgba(153,235,247,.55)!important;border-radius:50%!important;
+  transform:none!important;animation:wave-ripple 2.7s ease-in-out infinite alternate-reverse!important;
+}
+@keyframes wave-travel{to{transform:translateX(7px) scaleY(1.12);filter:brightness(1.22)}}
+@keyframes wave-ripple{to{transform:scaleX(.78) translateY(-4px);opacity:.45}}
+/* Stability: a damped oscillation returning to a clear equilibrium line. */
+.thumb-stability .thumb-orbit,.thumb.skill-stability .thumb-orbit{
+  width:148px!important;height:104px!important;top:53px!important;border:0!important;border-radius:0!important;
+  background:linear-gradient(180deg,transparent 48%,rgba(255,218,157,.78) 49.2%,rgba(255,218,157,.78) 50.8%,transparent 52%)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,218,157,.24)!important;
+  animation:stable-return 3.1s ease-in-out infinite!important;
+}
+.thumb-stability .thumb-orbit:before,.thumb.skill-stability .thumb-orbit:before{
+  inset:12px 0!important;border:2px solid rgba(255,210,145,.88)!important;border-color:transparent transparent rgba(255,210,145,.88) transparent!important;
+  border-radius:50%!important;transform:none!important;animation:damped-oscillation 2.6s ease-out infinite!important;
+}
+.thumb-stability .thumb-orbit:after,.thumb.skill-stability .thumb-orbit:after{
+  inset:0!important;border:0!important;border-radius:0!important;
+  background:radial-gradient(circle at 50% 50%,#ffe0a7 0 4px,transparent 5px)!important;
+  transform:none!important;animation:equilibrium-pulse 2.2s ease-in-out infinite!important;
+}
+@keyframes stable-return{50%{transform:translateY(-3px)}}
+@keyframes damped-oscillation{0%{transform:translateY(-10px) scaleY(1.15);opacity:1}70%,100%{transform:translateY(0) scaleY(.55);opacity:.38}}
+@keyframes equilibrium-pulse{50%{filter:brightness(1.6);transform:scale(1.18)}}
+/* Geodesic navigation: graticule, curved route and a moving location marker. */
+.thumb-qibla .thumb-orbit,.thumb.skill-map .thumb-orbit{
+  width:138px!important;height:138px!important;top:34px!important;border:1px solid rgba(160,218,248,.7)!important;border-radius:50%!important;
+  background:linear-gradient(90deg,transparent 49.5%,rgba(160,218,248,.28) 50%,transparent 50.5%),
+             linear-gradient(0deg,transparent 49.5%,rgba(160,218,248,.28) 50%,transparent 50.5%),
+             repeating-linear-gradient(0deg,transparent 0 21px,rgba(160,218,248,.12) 22px 23px)!important;
+  box-shadow:inset 0 0 0 17px rgba(160,218,248,.045),inset 0 0 0 35px rgba(160,218,248,.04)!important;
+  animation:map-rotate 9s linear infinite!important;
+}
+.thumb-qibla .thumb-orbit:before,.thumb.skill-map .thumb-orbit:before{
+  inset:19px 30px!important;border:2px dashed rgba(157,226,255,.82)!important;border-radius:50%!important;
+  transform:rotate(34deg)!important;animation:route-draw 3.8s ease-in-out infinite alternate!important;
+}
+.thumb-qibla .thumb-orbit:after,.thumb.skill-map .thumb-orbit:after{
+  inset:15px auto auto 68px!important;width:12px;height:12px;border:2px solid #e6f7ff!important;border-radius:50%!important;
+  background:#5abce8!important;transform:none!important;box-shadow:0 0 0 5px rgba(90,188,232,.2)!important;
+  animation:map-pin 2.2s ease-in-out infinite!important;
+}
+@keyframes map-rotate{to{transform:rotate(8deg)}}
+@keyframes route-draw{to{transform:rotate(58deg) scale(1.08)}}
+@keyframes map-pin{50%{translate:0 -7px;box-shadow:0 0 0 9px rgba(90,188,232,.08)}}
+/* Lawful trading: market candles and a rising price path, not abstract geometry. */
+.thumb-trader .thumb-orbit{
+  width:146px!important;height:108px!important;top:52px!important;border:0!important;border-radius:0!important;
+  background:repeating-linear-gradient(90deg,transparent 0 17px,rgba(139,224,185,.9) 18px 20px,transparent 21px 25px) 0 0/100% 100%,
+             linear-gradient(180deg,transparent 0 24%,rgba(139,224,185,.16) 25% 26%,transparent 27% 49%,rgba(139,224,185,.14) 50% 51%,transparent 52%)!important;
+  box-shadow:inset 0 -1px rgba(139,224,185,.55)!important;animation:market-pulse 3.2s ease-in-out infinite alternate!important;
+}
+.thumb-trader .thumb-orbit:before{
+  inset:0!important;border:0!important;border-radius:0!important;
+  background:linear-gradient(145deg,transparent 0 17%,rgba(255,211,133,.95) 18% 19%,transparent 20% 33%,rgba(255,211,133,.95) 34% 35%,transparent 36% 50%,rgba(255,211,133,.95) 51% 52%,transparent 53% 66%,rgba(255,211,133,.95) 67% 68%,transparent 69%)!important;
+  transform:none!important;animation:price-rise 3.4s ease-in-out infinite alternate!important;
+}
+.thumb-trader .thumb-orbit:after{inset:0!important;border:0!important;border-radius:0!important;background:radial-gradient(circle at 18% 68%,#9ce8c5 0 3px,transparent 4px),radial-gradient(circle at 42% 53%,#9ce8c5 0 3px,transparent 4px),radial-gradient(circle at 66% 37%,#9ce8c5 0 3px,transparent 4px),radial-gradient(circle at 88% 18%,#9ce8c5 0 3px,transparent 4px)!important;animation:market-dots 2.4s ease-in-out infinite alternate!important}
+@keyframes market-pulse{to{transform:translateY(-3px);filter:brightness(1.2)}}
+@keyframes price-rise{to{transform:translate(3px,-5px);filter:brightness(1.3)}}
+@keyframes market-dots{to{opacity:.55;transform:translateY(-4px)}}
+/* System configuration: connected service nodes with an active data pulse. */
+.thumb-system .thumb-orbit{
+  width:144px!important;height:118px!important;top:48px!important;border:0!important;border-radius:0!important;
+  background:radial-gradient(circle at 15% 24%,#a9d8f5 0 5px,transparent 6px),radial-gradient(circle at 50% 18%,#a9d8f5 0 5px,transparent 6px),radial-gradient(circle at 85% 32%,#a9d8f5 0 5px,transparent 6px),radial-gradient(circle at 28% 78%,#a9d8f5 0 5px,transparent 6px),radial-gradient(circle at 72% 78%,#a9d8f5 0 5px,transparent 6px)!important;
+  box-shadow:none!important;animation:config-pulse 3.4s ease-in-out infinite alternate!important;
+}
+.thumb-system .thumb-orbit:before{
+  inset:0!important;border:0!important;border-radius:0!important;
+  background:linear-gradient(25deg,transparent 0 26%,rgba(169,216,245,.72) 26.5% 27.5%,transparent 28%),linear-gradient(155deg,transparent 0 47%,rgba(169,216,245,.72) 47.5% 48.5%,transparent 49%),linear-gradient(90deg,transparent 0 49%,rgba(169,216,245,.55) 49.5% 50.5%,transparent 51%)!important;
+  transform:none!important;animation:config-links 4s ease-in-out infinite alternate!important;
+}
+.thumb-system .thumb-orbit:after{
+  inset:0!important;border:0!important;border-radius:0!important;
+  background:radial-gradient(circle at 50% 18%,#fff 0 2px,transparent 3px),radial-gradient(circle at 72% 78%,#fff 0 2px,transparent 3px)!important;
+  transform:none!important;animation:config-data 2s ease-in-out infinite alternate!important;
+}
+@keyframes config-pulse{to{filter:brightness(1.35);transform:scale(1.045)}}
+@keyframes config-links{to{opacity:.45}}
+@keyframes config-data{to{transform:translate(5px,4px);opacity:.3}}
+/* Track 1: open-source contribution plan / staged checklist. */
+.thumb-track1 .thumb-orbit,.thumb.skill-track1 .thumb-orbit{
+  width:112px!important;height:136px!important;top:37px!important;border:1px solid rgba(238,211,158,.8)!important;border-radius:8px!important;
+  background:linear-gradient(rgba(238,211,158,.62),rgba(238,211,158,.62)) 17px 31px/72px 1px no-repeat,
+             linear-gradient(rgba(238,211,158,.42),rgba(238,211,158,.42)) 17px 51px/58px 1px no-repeat,
+             linear-gradient(rgba(238,211,158,.42),rgba(238,211,158,.42)) 17px 71px/66px 1px no-repeat,
+             radial-gradient(circle,#a9e7c5 0 4px,transparent 5px) 16px 88px/10px 10px no-repeat!important;
+  box-shadow:8px 6px 0 -2px rgba(238,211,158,.24),16px 12px 0 -4px rgba(238,211,158,.14)!important;
+  animation:plan-lift 3.6s ease-in-out infinite alternate!important;
+}
+.thumb-track1 .thumb-orbit:before,.thumb.skill-track1 .thumb-orbit:before{
+  inset:89px 16px auto!important;height:1px;border:0!important;border-top:1px solid rgba(169,231,197,.72)!important;border-radius:0!important;
+  transform:none!important;box-shadow:0 0 0 3px rgba(169,231,197,.08)!important;animation:check-progress 3s ease-in-out infinite alternate!important;
+}
+.thumb-track1 .thumb-orbit:after,.thumb.skill-track1 .thumb-orbit:after{
+  inset:12px auto auto 12px!important;width:9px;height:9px;border:1px solid rgba(238,211,158,.8)!important;border-radius:3px!important;
+  background:rgba(169,231,197,.9)!important;transform:none!important;animation:check-pop 2.6s ease-in-out infinite!important;
+}
+@keyframes plan-lift{to{transform:translateY(-5px) rotate(2deg)}}
+@keyframes check-progress{to{transform:scaleX(.7);transform-origin:left;opacity:.4}}
+@keyframes check-pop{50%{box-shadow:0 0 0 5px rgba(169,231,197,.12);filter:brightness(1.35)}}
+/* Track 2: watchtower / monitoring radar with scanning sweep and event blips. */
+.thumb-track2 .thumb-orbit,.thumb.skill-track2 .thumb-orbit{
+  width:132px!important;height:132px!important;top:37px!important;border:1px solid rgba(157,215,250,.76)!important;border-radius:50%!important;
+  background:repeating-radial-gradient(circle at 50% 50%,transparent 0 18px,rgba(157,215,250,.27) 19px 20px),linear-gradient(90deg,transparent 49.5%,rgba(157,215,250,.34) 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,rgba(157,215,250,.34) 50%,transparent 50.5%)!important;
+  box-shadow:0 0 0 8px rgba(157,215,250,.055)!important;animation:radar-spin 5s linear infinite!important;
+}
+.thumb-track2 .thumb-orbit:before,.thumb.skill-track2 .thumb-orbit:before{
+  inset:0!important;border:0!important;border-radius:50%!important;
+  background:conic-gradient(from 0deg,transparent 0 78%,rgba(116,222,190,.32) 90%,rgba(116,222,190,.02) 100%)!important;
+  transform:none!important;animation:radar-spin 2.8s linear infinite!important;
+}
+.thumb-track2 .thumb-orbit:after,.thumb.skill-track2 .thumb-orbit:after{
+  inset:0!important;border:0!important;border-radius:50%!important;
+  background:radial-gradient(circle at 68% 30%,#b9f4df 0 4px,transparent 5px),radial-gradient(circle at 28% 66%,#8ed2fa 0 3px,transparent 4px),radial-gradient(circle at 52% 48%,#fff 0 2px,transparent 3px)!important;
+  transform:none!important;animation:radar-blips 2.1s ease-in-out infinite alternate!important;
+}
+@keyframes radar-spin{to{transform:rotate(360deg)}}
+@keyframes radar-blips{to{filter:brightness(1.6);opacity:.55}}
+/* Reduced motion is respected while default movement remains obvious and smooth. */
+@media(prefers-reduced-motion:reduce){
+ .thumb .thumb-orbit,.thumb .thumb-orbit:before,.thumb .thumb-orbit:after{animation:none!important;transform:none!important}
+}
+
 </style></head><body>
 <p class="back"><a href="../">← Back to CV home</a></p><p class="eyebrow">Selected work · 11 repositories</p><h1>Technical &amp; Computational Project Portfolio</h1>
 <p class="intro">A cross-disciplinary portfolio spanning scientific computing, numerical simulation, interactive web applications, AI-assisted engineering, automation and research communication. The examples below are drawn from the projects themselves, with live public demonstrations where available.</p>
@@ -147,8 +332,8 @@
 <article class="card"><div class="thumb thumb-diagnostic " data-thumb-action="access"  tabindex="0" role="link" aria-label="Diagnostic Assistant project thumbnail"><div class="thumb-grid"></div><div class="thumb-orbit"></div><div class="thumb-content"><span class="thumb-kicker">PRIVATE APPLICATION</span><strong>Diagnostic Assistant</strong><span>Browser diagnostics · privacy-aware review</span></div><div class="thumb-mark">DIAGNOSTIC</div></div><div class="body"><h3>Diagnostic Assistant</h3><p class="meta">Python · JavaScript · Browser diagnostics · AI review</p><p>Standalone diagnostic and review assistant for web applications. Captures browser errors, frame stalls and long tasks; accepts screen recordings and review notes; scrubs sensitive information from reports; and retrieves repository context read-only. AI analysis produces proposals for human review and does not apply changes automatically.</p><p><span class="pill">Diagnostics</span><span class="pill">Privacy scrubbing</span><span class="pill">Human-in-the-loop AI</span></p><div class="links"><button type="button" onclick="document.getElementById(&quot;access-dialog&quot;).showModal()">Request access</button></div></div></article>
 <article class="card"><div class="thumb thumb-trader " data-thumb-action="access"  tabindex="0" role="link" aria-label="Lawful Trader project thumbnail"><div class="thumb-grid"></div><div class="thumb-orbit"></div><div class="thumb-content"><span class="thumb-kicker">PRIVATE APPLICATION</span><strong>Lawful Trader</strong><span>Paper trading · reconciliation · read-only console</span></div><div class="thumb-mark">TRADER</div></div><div class="body"><h3>Lawful Trader</h3><p class="meta">Python · Linux · Order reconciliation · Private dashboard</p><p>Self-hosted paper-trading engine with rule-based entry/exit constraints, order reconciliation, cash-flow accounting and a sign-in-protected, view-only web console. Dashboard functions are deliberately read-only; the system documentation specifies paper mode and distinguishes estimates from audited broker results.</p><p><span class="pill">Paper trading only</span><span class="pill">Accounting</span><span class="pill">Server deployment</span></p><div class="links"><button type="button" onclick="document.getElementById('access-dialog').showModal()">Request access</button></div></div></article>
 <article class="card"><div class="thumb thumb-system " data-thumb-action="access"  tabindex="0" role="link" aria-label="System Config project thumbnail"><div class="thumb-grid"></div><div class="thumb-orbit"></div><div class="thumb-content"><span class="thumb-kicker">PRIVATE APPLICATION</span><strong>System Config</strong><span>Device configuration · backup · release workflow</span></div><div class="thumb-mark">SYSTEM</div></div><div class="body"><h3>System Config</h3><p class="meta">Android · Kotlin · Gradle</p><p>Android system-configuration and app-control utility with a versioned backup and release/build workflow. Repository visibility is restricted, so no private implementation details are reproduced here.</p><div class="links"><button type="button" onclick="document.getElementById(&quot;access-dialog&quot;).showModal()">Request access</button></div></div></article>
-<article class="card"><div class="thumb thumb-track " data-thumb-action="access"  tabindex="0" role="link" aria-label="Track 2 Watch project thumbnail" thumb-track2><div class="thumb-grid"></div><div class="thumb-orbit"></div><div class="thumb-content"><span class="thumb-kicker">PRIVATE WORKFLOW</span><strong>Track 2 Watch</strong><span>Upstream monitoring · scheduled change alerts</span></div><div class="thumb-mark">TRACK</div></div><div class="body"><h3>Track 2 Watch</h3><p class="meta">GitHub Actions · YAML · Release monitoring</p><p>Read-only upstream watcher that monitors changes to google-colab-cli and provides automated alerts. Designed to keep an eye on tooling changes without requiring secrets or modifying the upstream project.</p><div class="links"><button type="button" onclick="document.getElementById('access-dialog').showModal()">Request access</button></div></div></article>
-<article class="card"><div class="thumb thumb-track " data-thumb-action="access"  tabindex="0" role="link" aria-label="Track 1 OSS Plan project thumbnail" thumb-track1><div class="thumb-grid"></div><div class="thumb-orbit"></div><div class="thumb-content"><span class="thumb-kicker">PRIVATE WORKFLOW</span><strong>Track 1 OSS Plan</strong><span>Contribution planning · versioned workflow</span></div><div class="thumb-mark">TRACK</div></div><div class="body"><h3>Track 1 OSS Plan</h3><p class="meta">Open-source workflow · Documentation · Version control</p><p>Version-controlled contribution plan and working rules, separated from tokens, secrets and contribution-count data.</p><div class="links"><button type="button" onclick="document.getElementById('access-dialog').showModal()">Request access</button></div></div></article>
+<article class="card"><div class="thumb thumb-track thumb-track2 " data-thumb-action="access"  tabindex="0" role="link" aria-label="Track 2 Watch project thumbnail" thumb-track2><div class="thumb-grid"></div><div class="thumb-orbit"></div><div class="thumb-content"><span class="thumb-kicker">PRIVATE WORKFLOW</span><strong>Track 2 Watch</strong><span>Upstream monitoring · scheduled change alerts</span></div><div class="thumb-mark">TRACK</div></div><div class="body"><h3>Track 2 Watch</h3><p class="meta">GitHub Actions · YAML · Release monitoring</p><p>Read-only upstream watcher that monitors changes to google-colab-cli and provides automated alerts. Designed to keep an eye on tooling changes without requiring secrets or modifying the upstream project.</p><div class="links"><button type="button" onclick="document.getElementById('access-dialog').showModal()">Request access</button></div></div></article>
+<article class="card"><div class="thumb thumb-track thumb-track1 " data-thumb-action="access"  tabindex="0" role="link" aria-label="Track 1 OSS Plan project thumbnail" thumb-track1><div class="thumb-grid"></div><div class="thumb-orbit"></div><div class="thumb-content"><span class="thumb-kicker">PRIVATE WORKFLOW</span><strong>Track 1 OSS Plan</strong><span>Contribution planning · versioned workflow</span></div><div class="thumb-mark">TRACK</div></div><div class="body"><h3>Track 1 OSS Plan</h3><p class="meta">Open-source workflow · Documentation · Version control</p><p>Version-controlled contribution plan and working rules, separated from tokens, secrets and contribution-count data.</p><div class="links"><button type="button" onclick="document.getElementById('access-dialog').showModal()">Request access</button></div></div></article>
 </div>
 <h2>Research figure gallery</h2><p class="intro">A selection of figures from the research repositories, chosen to show different scientific areas rather than repeating one legacy plot.</p><div class="grid">
 <article class="card"><div class="thumb thumb-waves " data-thumb-action="navigate" data-thumb-href="https://waqasrasul.github.io/my-publications/papers/02-internal-wave-attractors/" tabindex="0" role="link" aria-label="Internal-wave attractors project thumbnail"><div class="thumb-grid"></div><div class="thumb-orbit"></div><div class="thumb-content"><span class="thumb-kicker">RESEARCH AREA</span><strong>Internal-wave attractors</strong><span>Research area · ray dynamics and attractor structure</span></div><div class="thumb-mark">WAVES</div></div><div class="body"><h3>Internal-wave attractors</h3><p class="meta">Ray tracing and confined stratified-basin dynamics.</p><div class="links"><a href="https://waqasrasul.github.io/my-publications/papers/02-internal-wave-attractors/" target="_blank" rel="noopener">Open research area</a></div></div></article>
