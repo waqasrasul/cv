@@ -182,6 +182,8 @@
     if(trigger!==tile){
       trigger.setAttribute('tabindex','0');
       trigger.setAttribute('role','link');
+      tile.setAttribute('tabindex','-1');
+      tile.removeAttribute('role');
       trigger.setAttribute('aria-label',(tile.querySelector('.thumb-content strong')||{}).textContent||'Open project');
     }
     trigger.addEventListener('click',function(e){
