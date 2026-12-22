@@ -50,6 +50,85 @@
 @keyframes soft-pulse{0%,100%{scale:.97;opacity:.78}50%{scale:1.035;opacity:1}}
 @keyframes wave-drift{from{translate:-3px 2px;scaleX(.96)}to{translate:4px -2px;scaleX(1.04)}}
 @media(prefers-reduced-motion:reduce){.thumb .thumb-orbit,.thumb .thumb-orbit:before,.thumb .thumb-orbit:after{animation:none!important}}
+
+/* Topic-led artwork: each thumbnail uses a visual metaphor tied to its subject. */
+.thumb .thumb-orbit{border-color:rgba(225,242,255,.42)}
+.thumb .thumb-orbit:before,.thumb .thumb-orbit:after{pointer-events:none}
+.thumb-currency .thumb-orbit{width:142px;height:106px;right:25px;top:51px;border:0!important;border-radius:0!important;box-shadow:none!important;background:
+ linear-gradient(to top,rgba(110,220,174,.78) 0 34%,transparent 34%) 8px 100%/13px 100% no-repeat,
+ linear-gradient(to top,rgba(110,220,174,.62) 0 55%,transparent 55%) 31px 100%/13px 100% no-repeat,
+ linear-gradient(to top,rgba(110,220,174,.82) 0 76%,transparent 76%) 54px 100%/13px 100% no-repeat,
+ linear-gradient(to top,rgba(110,220,174,.58) 0 46%,transparent 46%) 77px 100%/13px 100% no-repeat,
+ linear-gradient(to top,rgba(110,220,174,.76) 0 88%,transparent 88%) 100px 100%/13px 100% no-repeat;
+ border-bottom:1px solid rgba(225,242,255,.55)!important;animation:market-bars 5s ease-in-out infinite alternate!important}
+.thumb-currency .thumb-orbit:before{inset:0!important;border:0!important;border-top:2px solid rgba(255,220,135,.9)!important;border-radius:0!important;transform:rotate(-17deg) translateY(28px)!important}
+.thumb-currency .thumb-orbit:after{inset:0!important;border:0!important;border-radius:0!important;transform:none!important}
+.thumb-qibla .thumb-orbit,.thumb.skill-map .thumb-orbit{border:1px solid rgba(225,242,255,.55);box-shadow:inset 0 0 0 15px rgba(255,255,255,.035),inset 0 0 0 34px rgba(255,255,255,.025)}
+.thumb-qibla .thumb-orbit:before,.thumb.skill-map .thumb-orbit:before{inset:0 50%!important;border:0!important;border-left:1px solid rgba(225,242,255,.65)!important;transform:none!important}
+.thumb-qibla .thumb-orbit:after,.thumb.skill-map .thumb-orbit:after{inset:50% 0!important;border:0!important;border-top:1px solid rgba(225,242,255,.65)!important;transform:none!important}
+.thumb-emblem .thumb-orbit,.thumb.skill-interface .thumb-orbit{border-radius:18px!important;border:2px solid rgba(239,207,151,.75);box-shadow:inset 0 0 0 7px rgba(239,207,151,.08),0 0 0 8px rgba(239,207,151,.08)}
+.thumb-emblem .thumb-orbit:before{inset:22px!important;border:1px solid rgba(239,207,151,.7)!important;border-radius:50%!important;transform:none!important}
+.thumb-emblem .thumb-orbit:after{inset:50% 10px auto!important;border:0!important;border-top:1px solid rgba(239,207,151,.7)!important;transform:none!important}
+.thumb-benchmark .thumb-orbit,.thumb-convection .thumb-orbit,.thumb.skill-convection .thumb-orbit{border-radius:50%!important;border:1px solid rgba(129,222,188,.55);box-shadow:inset 0 0 0 13px rgba(129,222,188,.08),inset 0 0 0 29px rgba(129,222,188,.06)}
+.thumb-benchmark .thumb-orbit:before,.thumb-convection .thumb-orbit:before,.thumb.skill-convection .thumb-orbit:before{inset:0 34%!important;border:0!important;border-left:2px solid rgba(129,222,188,.65)!important;border-right:2px solid rgba(129,222,188,.65)!important;border-radius:0!important;transform:none!important}
+.thumb-benchmark .thumb-orbit:after,.thumb-convection .thumb-orbit:after,.thumb.skill-convection .thumb-orbit:after{inset:0!important;border:0!important;border-top:1px solid rgba(129,222,188,.55)!important;border-bottom:1px solid rgba(129,222,188,.55)!important;border-radius:0!important;transform:none!important}
+.thumb-publications .thumb-orbit,.thumb-track1 .thumb-orbit,.thumb.skill-track1 .thumb-orbit{border-radius:5px!important;border:1px solid rgba(234,214,175,.72);box-shadow:7px 5px 0 -2px rgba(234,214,175,.18),14px 10px 0 -4px rgba(234,214,175,.12)}
+.thumb-publications .thumb-orbit:before,.thumb-track1 .thumb-orbit:before,.thumb.skill-track1 .thumb-orbit:before{inset:24px 16px auto!important;height:1px;border:0!important;border-top:1px solid rgba(234,214,175,.6)!important;border-radius:0!important;transform:none!important;box-shadow:0 14px 0 rgba(234,214,175,.42),0 28px 0 rgba(234,214,175,.3)}
+.thumb-publications .thumb-orbit:after,.thumb-track1 .thumb-orbit:after,.thumb.skill-track1 .thumb-orbit:after{display:none}
+.thumb-diagnostic .thumb-orbit,.thumb.skill-ai .thumb-orbit{border:1px solid rgba(128,193,244,.7);border-radius:50%!important;box-shadow:inset 0 0 0 16px rgba(128,193,244,.07),inset 0 0 0 33px rgba(128,193,244,.05)}
+.thumb-diagnostic .thumb-orbit:before,.thumb.skill-ai .thumb-orbit:before{inset:50% 7px auto!important;border:0!important;border-top:2px solid rgba(128,193,244,.9)!important;border-radius:0!important;transform:rotate(-12deg)!important}
+.thumb-diagnostic .thumb-orbit:after,.thumb.skill-ai .thumb-orbit:after{inset:50% auto auto 48%!important;width:9px;height:9px;border:0!important;border-radius:50%!important;background:#9bd7ff;transform:translate(-50%,-50%)!important;box-shadow:0 0 0 5px rgba(128,193,244,.13)}
+.thumb-trader .thumb-orbit{border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(145deg,transparent 0 42%,rgba(127,220,177,.8) 42.5% 44%,transparent 44.5%)}
+.thumb-trader .thumb-orbit:before{inset:16px 8px 14px!important;border:1px solid rgba(127,220,177,.5)!important;border-radius:0!important;transform:none!important}
+.thumb-trader .thumb-orbit:after{inset:28px 10px 28px 10px!important;border:0!important;border-bottom:2px solid rgba(127,220,177,.9)!important;border-radius:0!important;transform:rotate(-22deg)!important}
+.thumb-system .thumb-orbit{border-radius:24px!important;border:2px solid rgba(197,207,228,.72);box-shadow:inset 0 0 0 12px rgba(197,207,228,.07),0 0 0 8px rgba(197,207,228,.06)}
+.thumb-system .thumb-orbit:before{inset:38px!important;border:1px solid rgba(197,207,228,.75)!important;border-radius:50%!important;transform:none!important}
+.thumb-system .thumb-orbit:after{inset:50% 5px auto!important;border:0!important;border-top:1px solid rgba(197,207,228,.55)!important;border-radius:0!important;transform:rotate(45deg)!important}
+.thumb-track .thumb-orbit,.thumb.skill-track2 .thumb-orbit{border:1px solid rgba(151,198,232,.72);border-radius:50%!important;box-shadow:inset 0 0 0 14px rgba(151,198,232,.06),inset 0 0 0 31px rgba(151,198,232,.05)}
+.thumb-track .thumb-orbit:before,.thumb.skill-track2 .thumb-orbit:before{inset:50% 0 auto!important;border:0!important;border-top:1px solid rgba(151,198,232,.65)!important;border-radius:0!important;transform:rotate(-28deg)!important}
+.thumb-track .thumb-orbit:after,.thumb.skill-track2 .thumb-orbit:after{inset:50% auto auto 50%!important;width:8px;height:8px;border:0!important;border-radius:50%!important;background:#a8d9f5;transform:translate(-50%,-50%)!important}
+.thumb-waves .thumb-orbit,.thumb.skill-waves .thumb-orbit{height:84px!important;border-radius:50%!important;border:1px solid rgba(125,220,235,.62);box-shadow:0 0 0 10px rgba(125,220,235,.07),0 0 0 22px rgba(125,220,235,.04)}
+.thumb-waves .thumb-orbit:before,.thumb.skill-waves .thumb-orbit:before{inset:22px -8px!important;border:1px solid rgba(125,220,235,.6)!important;border-radius:50%!important;transform:rotate(0)!important}
+.thumb-waves .thumb-orbit:after,.thumb.skill-waves .thumb-orbit:after{inset:42px -8px auto!important;border:0!important;border-top:1px solid rgba(125,220,235,.55)!important;border-radius:50%!important;transform:none!important}
+.thumb-nonlinear .thumb-orbit,.thumb.skill-nonlinear .thumb-orbit{border:1px solid rgba(209,169,235,.72);border-radius:50%!important;box-shadow:inset 0 0 0 16px rgba(209,169,235,.06)}
+.thumb-nonlinear .thumb-orbit:before,.thumb.skill-nonlinear .thumb-orbit:before{inset:50% 50% 0 auto!important;width:42px;border:0!important;border-left:1px solid rgba(209,169,235,.8)!important;border-radius:0!important;transform:rotate(35deg)!important;transform-origin:top}
+.thumb-nonlinear .thumb-orbit:after,.thumb.skill-nonlinear .thumb-orbit:after{inset:50% auto 0 50%!important;width:42px;border:0!important;border-left:1px solid rgba(209,169,235,.8)!important;border-radius:0!important;transform:rotate(-35deg)!important;transform-origin:top}
+.thumb-quantum .thumb-orbit{border:1px solid rgba(190,178,255,.7);border-radius:50%!important;box-shadow:inset 0 0 0 18px rgba(190,178,255,.06)}
+.thumb-quantum .thumb-orbit:before{inset:28px -10px!important;border:1px solid rgba(190,178,255,.65)!important;border-radius:50%!important;transform:rotate(55deg)!important}
+.thumb-quantum .thumb-orbit:after{inset:50% auto auto 50%!important;width:9px;height:9px;border:0!important;border-radius:50%!important;background:#c8bdff;transform:translate(-50%,-50%)!important;box-shadow:0 0 0 6px rgba(190,178,255,.12)}
+.thumb-gpu .thumb-orbit{border:2px solid rgba(244,166,129,.72);border-radius:18px!important;box-shadow:inset 0 0 0 9px rgba(244,166,129,.06),0 0 0 8px rgba(244,166,129,.06)}
+.thumb-gpu .thumb-orbit:before{inset:24px!important;border:1px solid rgba(244,166,129,.7)!important;border-radius:8px!important;transform:none!important}
+.thumb-gpu .thumb-orbit:after{inset:50% 0 auto!important;border:0!important;border-top:1px solid rgba(244,166,129,.55)!important;border-radius:0!important;transform:none!important}
+.thumb.skill-stability .thumb-orbit{border:2px solid rgba(235,190,133,.72);border-radius:50%!important;box-shadow:inset 0 0 0 14px rgba(235,190,133,.06)}
+.thumb.skill-stability .thumb-orbit:before{inset:50% 0 auto!important;border:0!important;border-top:1px dashed rgba(235,190,133,.8)!important;border-radius:0!important;transform:rotate(-24deg)!important}
+.thumb.skill-stability .thumb-orbit:after{inset:50% auto auto 50%!important;width:8px;height:8px;border:0!important;border-radius:50%!important;background:#f0c98e;transform:translate(-50%,-50%)!important}
+.thumb.skill-browser .thumb-orbit{border-radius:12px!important;border:1px solid rgba(151,198,232,.72);box-shadow:inset 0 0 0 7px rgba(151,198,232,.07)}
+.thumb.skill-browser .thumb-orbit:before{inset:20px 10px auto!important;border:0!important;border-top:1px solid rgba(151,198,232,.65)!important;border-radius:0!important;transform:none!important;box-shadow:0 12px 0 rgba(151,198,232,.35)}
+.thumb.skill-browser .thumb-orbit:after{inset:9px auto auto 10px!important;width:5px;height:5px;border:0!important;border-radius:50%!important;background:#a8d9f5;transform:none!important}
+.thumb[data-thumb-action]{transition:transform .2s ease,filter .2s ease}
+.thumb.in-view .thumb-orbit{animation-play-state:running}
+.thumb:not(.in-view) .thumb-orbit{animation-play-state:paused}
+.thumb{transform:translate3d(0,var(--scroll-shift,0px),0) scale(var(--scroll-scale,1));will-change:transform}
+.card:has(.thumb[data-thumb-action]){cursor:pointer}
+.card:has(.thumb[data-thumb-action]):focus-visible{outline:2px solid #7abbd9;outline-offset:3px}
+.card .links{display:none!important}
+.thumb .thumb-content strong{pointer-events:none}
+@keyframes market-bars{from{filter:brightness(.88);translate:0 2px}to{filter:brightness(1.12);translate:0 -2px}}
+@media(prefers-reduced-motion:reduce){.thumb{transform:none!important;will-change:auto}.thumb .thumb-orbit{animation:none!important}}
+/* Small, quiet confirmation sheet; both actions share identical visual weight. */
+#tile-confirm-dialog{max-width:360px;width:calc(100% - 36px);border:1px solid #dce3ea!important;border-radius:16px!important;padding:19px 20px!important;color:#243142!important;box-shadow:0 12px 36px rgba(20,35,52,.16)!important}
+#tile-confirm-dialog::backdrop{background:rgba(20,32,46,.18);backdrop-filter:blur(2px)}
+#tile-confirm-dialog h2{font-size:18px!important;margin:0 0 7px!important;border:0!important;padding:0!important}
+#tile-confirm-dialog p{font-size:14px;line-height:1.5;color:#586779;margin:0 0 16px}
+#tile-confirm-dialog>div{gap:8px!important}
+#tile-confirm-dialog button{font:600 13px Arial,sans-serif!important;font-weight:600!important;line-height:1.2!important;padding:8px 13px!important;border:1px solid #d2dae3!important;border-radius:8px!important;background:#f7f9fb!important;color:#334155!important;box-shadow:none!important;min-height:34px}
+#tile-confirm-dialog #tile-confirm-open{font-weight:600!important;background:#f7f9fb!important;color:#334155!important;border-color:#d2dae3!important}
+#tile-confirm-dialog button:hover{background:#edf2f6!important}
+#tile-confirm-dialog form{margin:0}
+@keyframes quiet-dialog-in{from{opacity:0;transform:translateY(5px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+#tile-confirm-dialog[open]{animation:quiet-dialog-in .16s ease-out}
+@media(prefers-reduced-motion:reduce){#tile-confirm-dialog[open]{animation:none}}
+
 </style></head><body>
 <p class="back"><a href="../">← Back to CV home</a></p><p class="eyebrow">Selected work · 11 repositories</p><h1>Technical &amp; Computational Project Portfolio</h1>
 <p class="intro">A cross-disciplinary portfolio spanning scientific computing, numerical simulation, interactive web applications, AI-assisted engineering, automation and research communication. The examples below are drawn from the projects themselves, with live public demonstrations where available.</p>
@@ -77,7 +156,7 @@
 <article class="card"><div class="thumb thumb-quantum " data-thumb-action="navigate" data-thumb-href="https://waqasrasul.github.io/my-publications/papers/04-quantum-cryptography/" tabindex="0" role="link" aria-label="Quantum computing project thumbnail"><div class="thumb-grid"></div><div class="thumb-orbit"></div><div class="thumb-content"><span class="thumb-kicker">RESEARCH AREA</span><strong>Quantum computing</strong><span>Quantum algorithms · cryptographic protocols</span></div><div class="thumb-mark">QUANTUM</div></div><div class="body"><h3>Quantum computing</h3><p class="meta">Shor's algorithm and BB84 analysis.</p><div class="links"><a href="https://waqasrasul.github.io/my-publications/papers/04-quantum-cryptography/" target="_blank" rel="noopener">Open research area</a></div></div></article>
 <article class="card"><div class="thumb thumb-gpu " data-thumb-action="navigate" data-thumb-href="https://waqasrasul.github.io/fluid-research/?module=m09" tabindex="0" role="link" aria-label="GPU simulation output project thumbnail"><div class="thumb-grid"></div><div class="thumb-orbit"></div><div class="thumb-content"><span class="thumb-kicker">RESEARCH AREA</span><strong>GPU simulation output</strong><span>GPU-accelerated numerical modelling</span></div><div class="thumb-mark">GPU</div></div><div class="body"><h3>GPU simulation output</h3><p class="meta">Rendered numerical simulation frames from Fluid Research.</p><div class="links"><a href="https://waqasrasul.github.io/fluid-research/?module=m09" target="_blank" rel="noopener">Open GPU simulation output (Module 09)</a></div></div></article>
 </div>
-<footer>Portfolio descriptions are based on the public repository documentation. Private services, authentication endpoints and temporary Cloudflare tunnel URLs are intentionally not published here.</footer><p class="copyright">© 2026 Waqas Rasul. All rights reserved.</p><dialog id="tile-confirm-dialog" style="max-width:440px;width:calc(100% - 32px);border:1px solid #ccd;border-radius:14px;padding:24px;color:#18212b"><h2 id="tile-confirm-title" style="margin-top:0">Open this area?</h2><p id="tile-confirm-message">You selected this tile. Continue if you want to open the linked page.</p><div style="display:flex;gap:10px;justify-content:flex-end"><form method="dialog"><button type="submit">Cancel</button></form><button id="tile-confirm-open" type="button">Continue to page</button></div></dialog><dialog id="access-dialog" style="max-width:440px;border:1px solid #ccd;border-radius:12px;padding:24px"><h2>Access restricted</h2><p>This project is not publicly accessible. Please contact the portfolio administrator to request access.</p><form method="dialog"><button>Close</button></form></dialog>
+<footer>Portfolio descriptions are based on the public repository documentation. Private services, authentication endpoints and temporary Cloudflare tunnel URLs are intentionally not published here.</footer><p class="copyright">© 2026 Waqas Rasul. All rights reserved.</p><dialog id="tile-confirm-dialog"><h2 id="tile-confirm-title">Open this area?</h2><p id="tile-confirm-message">Open this page in your browser?</p><div style="display:flex;gap:8px;justify-content:flex-end"><form method="dialog"><button type="submit">Cancel</button></form><button id="tile-confirm-open" type="button">Continue</button></div></dialog><dialog id="access-dialog" style="max-width:440px;border:1px solid #ccd;border-radius:12px;padding:24px"><h2>Access restricted</h2><p>This project is not publicly accessible. Please contact the portfolio administrator to request access.</p><form method="dialog"><button>Close</button></form></dialog>
 
 <script>
 (function(){
@@ -86,20 +165,66 @@
   var titleNode=document.getElementById('tile-confirm-title');
   var messageNode=document.getElementById('tile-confirm-message');
   var openButton=document.getElementById('tile-confirm-open');
+  var triggers=[];
   function openPrompt(tile){
     pendingTile=tile;
     var title=(tile.querySelector('.thumb-content strong')||{}).textContent||'this area';
     titleNode.textContent='Open '+title+'?';
-    messageNode.textContent='You selected this tile. Tap “Continue” if you want to open the linked page.';
-    openButton.textContent='Continue to page';
+    messageNode.textContent=tile.dataset.thumbAction==='access'
+      ? 'This area is available by request. Continue to view the access details.'
+      : 'Open this page in your browser?';
+    openButton.textContent=tile.dataset.thumbAction==='access'?'View access details':'Continue';
     dialog.showModal();
   }
   document.querySelectorAll('.thumb[data-thumb-action]').forEach(function(tile){
-    tile.addEventListener('click',function(){openPrompt(tile);});
-    tile.addEventListener('keydown',function(e){
-      if(e.key==='Enter'||e.key===' '){e.preventDefault();openPrompt(tile);}
+    var trigger=tile.closest('.card')||tile;
+    triggers.push({tile:tile,trigger:trigger});
+    if(trigger!==tile){
+      trigger.setAttribute('tabindex','0');
+      trigger.setAttribute('role','link');
+      trigger.setAttribute('aria-label',(tile.querySelector('.thumb-content strong')||{}).textContent||'Open project');
+    }
+    trigger.addEventListener('click',function(e){
+      if(e.target.closest('a,button,input,select,textarea,form'))return;
+      openPrompt(tile);
     });
+    trigger.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){
+        if(e.target!==trigger && e.target!==tile)return;
+        e.preventDefault();
+        openPrompt(tile);
+      }
+    });
+    tile.classList.add('scroll-tile');
   });
+  var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window){
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){entry.target.classList.toggle('in-view',entry.isIntersecting);});
+    },{root:null,rootMargin:'12% 0px 12% 0px',threshold:0});
+    triggers.forEach(function(item){observer.observe(item.tile);});
+  }else{
+    triggers.forEach(function(item){item.tile.classList.add('in-view');});
+  }
+  if(!reduceMotion){
+    var ticking=false;
+    function updateScrollFlow(){
+      var vh=window.innerHeight||800;
+      triggers.forEach(function(item){
+        var r=item.tile.getBoundingClientRect();
+        var distance=(r.top+r.height/2-vh/2)/(vh/2);
+        var clamped=Math.max(-1,Math.min(1,distance));
+        item.tile.style.setProperty('--scroll-shift',(clamped*-4).toFixed(2)+'px');
+        item.tile.style.setProperty('--scroll-scale',(1-Math.abs(clamped)*.009).toFixed(4));
+      });
+      ticking=false;
+    }
+    window.addEventListener('scroll',function(){
+      if(!ticking){ticking=true;window.requestAnimationFrame(updateScrollFlow);}
+    },{passive:true});
+    window.addEventListener('resize',updateScrollFlow);
+    updateScrollFlow();
+  }
   openButton.addEventListener('click',function(){
     if(!pendingTile)return;
     var tile=pendingTile;
