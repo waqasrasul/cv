@@ -324,40 +324,221 @@
 }
 
 
-/* Continuous atmospheric flow layer: soft-edged motion beneath each motif. */
-.thumb{--flow-a:rgba(92,214,221,.34);--flow-b:rgba(156,153,255,.26);--flow-c:rgba(115,224,190,.22)}
-.thumb-flow{position:absolute;inset:-22% -12%;z-index:0;pointer-events:none;overflow:visible;opacity:.9;filter:saturate(1.15)}
-.thumb-flow i{position:absolute;display:block;width:68%;height:78%;border-radius:58% 42% 63% 37% / 44% 58% 42% 56%;filter:blur(19px);mix-blend-mode:screen;will-change:transform,border-radius,opacity}
-.thumb-flow i:first-child{left:5%;top:12%;background:radial-gradient(ellipse at 45% 48%,var(--flow-a) 0%,rgba(92,214,221,.13) 43%,transparent 72%);animation:ambient-current-a 6.4s ease-in-out infinite alternate}
-.thumb-flow i:last-child{right:0;top:5%;width:62%;height:84%;background:radial-gradient(ellipse at 48% 52%,var(--flow-b) 0%,rgba(156,153,255,.11) 46%,transparent 74%);animation:ambient-current-b 7.2s ease-in-out infinite alternate}
-@keyframes ambient-current-a{
-  0%{transform:translate3d(-5%,-3%,0) rotate(-8deg) scale(.88);border-radius:58% 42% 63% 37% / 44% 58% 42% 56%;opacity:.62}
-  50%{transform:translate3d(7%,4%,0) rotate(12deg) scale(1.08);border-radius:38% 62% 42% 58% / 58% 39% 61% 42%;opacity:1}
-  100%{transform:translate3d(1%,-5%,0) rotate(24deg) scale(.96);border-radius:66% 34% 55% 45% / 38% 62% 38% 62%;opacity:.78}
-}
-@keyframes ambient-current-b{
-  0%{transform:translate3d(6%,5%,0) rotate(18deg) scale(1.04);border-radius:42% 58% 37% 63% / 58% 42% 58% 42%;opacity:.55}
-  50%{transform:translate3d(-8%,-4%,0) rotate(-13deg) scale(.86);border-radius:62% 38% 59% 41% / 39% 61% 39% 61%;opacity:.92}
-  100%{transform:translate3d(-2%,6%,0) rotate(-26deg) scale(1.1);border-radius:35% 65% 44% 56% / 63% 37% 63% 37%;opacity:.7}
-}
-/* Feather the technical motifs so their edges dissolve into the thumbnail. */
+
+
+/* Thumbnail reset: restore full-strength artwork and remove the blurred flow treatment. */
 .thumb .thumb-orbit{
-  z-index:1!important;opacity:.78!important;filter:blur(.55px) drop-shadow(0 0 13px rgba(143,218,235,.15))!important;
-  -webkit-mask-image:radial-gradient(ellipse at center,#000 43%,rgba(0,0,0,.82) 64%,transparent 100%)!important;
-  mask-image:radial-gradient(ellipse at center,#000 43%,rgba(0,0,0,.82) 64%,transparent 100%)!important;
+  opacity:1!important;filter:none!important;
+  -webkit-mask-image:none!important;mask-image:none!important;
+  z-index:1!important;right:18px!important;left:auto!important;
+  max-width:108px!important;max-height:112px!important;
 }
 .thumb .thumb-orbit:before,.thumb .thumb-orbit:after{
-  filter:blur(.8px)!important;opacity:.86!important;
-  -webkit-mask-image:radial-gradient(ellipse at center,#000 42%,transparent 100%)!important;
-  mask-image:radial-gradient(ellipse at center,#000 42%,transparent 100%)!important;
+  opacity:1!important;filter:none!important;
+  -webkit-mask-image:none!important;mask-image:none!important;
 }
-.thumb .thumb-grid{z-index:0;opacity:.13!important;mask-image:radial-gradient(ellipse at 72% 50%,#000 0%,transparent 76%)!important}
-.thumb .thumb-content,.thumb .thumb-mark{z-index:2!important}
-.thumb.in-view .thumb-flow i{animation-play-state:running!important}
-.thumb:not(.in-view) .thumb-flow i{animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){
- .thumb .thumb-flow i{animation:none!important}
+.thumb .thumb-grid{opacity:.22!important;mask-image:none!important}
+.thumb .thumb-content,.thumb .thumb-mark{z-index:3!important}
+.thumb .thumb-content{max-width:68%!important}
+.thumb .thumb-mark{opacity:.8!important}
+
+/* Salt-finger benchmark / double-diffusive convection: vertical interleaving fingers, not nested circles. */
+.thumb-benchmark .thumb-orbit,.thumb-convection .thumb-orbit,.thumb.skill-convection .thumb-orbit{
+  width:108px!important;height:112px!important;top:48px!important;right:18px!important;border:0!important;border-radius:8px!important;
+  background:
+    linear-gradient(180deg,rgba(109,229,190,.95),rgba(109,229,190,.08)) 9px 12px/12px 88px no-repeat,
+    linear-gradient(180deg,rgba(255,190,112,.08),rgba(255,190,112,.92)) 27px 5px/12px 94px no-repeat,
+    linear-gradient(180deg,rgba(109,229,190,.92),rgba(109,229,190,.08)) 45px 17px/12px 82px no-repeat,
+    linear-gradient(180deg,rgba(255,190,112,.08),rgba(255,190,112,.9)) 63px 8px/12px 91px no-repeat,
+    linear-gradient(180deg,rgba(109,229,190,.92),rgba(109,229,190,.08)) 81px 22px/12px 77px no-repeat!important;
+  box-shadow:none!important;animation:finger-rise 4.2s ease-in-out infinite alternate!important;
 }
+.thumb-benchmark .thumb-orbit:before,.thumb-convection .thumb-orbit:before,.thumb.skill-convection .thumb-orbit:before{
+  inset:0!important;border:0!important;border-radius:0!important;
+  background:repeating-linear-gradient(0deg,transparent 0 17px,rgba(226,255,245,.58) 18px 19px,transparent 20px 25px)!important;
+  transform:none!important;animation:finger-current 3.5s ease-in-out infinite alternate!important;
+}
+.thumb-benchmark .thumb-orbit:after,.thumb-convection .thumb-orbit:after,.thumb.skill-convection .thumb-orbit:after{
+  inset:0!important;border:0!important;border-radius:0!important;
+  background:linear-gradient(90deg,transparent 0 49%,rgba(233,255,247,.6) 50%,transparent 51%)!important;
+  transform:none!important;
+}
+@keyframes finger-rise{to{translate:0 -5px;filter:brightness(1.15)}}
+@keyframes finger-current{to{background-position:0 9px}}
+
+/* Qibla navigation: a legible compass rose and directional needle. */
+.thumb-qibla .thumb-orbit,.thumb.skill-map .thumb-orbit{
+  width:108px!important;height:108px!important;top:50px!important;right:18px!important;border:2px solid rgba(166,224,255,.95)!important;border-radius:50%!important;
+  background:radial-gradient(circle,transparent 0 29px,rgba(166,224,255,.42) 30px 31px,transparent 32px),conic-gradient(from 0deg,transparent 0 12%,rgba(166,224,255,.25) 12.5% 13%,transparent 13.5% 24%,rgba(166,224,255,.25) 24.5% 25%,transparent 25.5% 37%,rgba(166,224,255,.25) 37.5% 38%,transparent 38.5% 49%,rgba(166,224,255,.25) 49.5% 50%,transparent 50.5% 62%,rgba(166,224,255,.25) 62.5% 63%,transparent 63.5% 74%,rgba(166,224,255,.25) 74.5% 75%,transparent 75.5% 87%,rgba(166,224,255,.25) 87.5% 88%,transparent 88.5%)!important;
+  box-shadow:0 0 0 7px rgba(166,224,255,.1)!important;animation:compass-turn 16s ease-in-out infinite alternate!important;
+}
+.thumb-qibla .thumb-orbit:before,.thumb.skill-map .thumb-orbit:before{
+  inset:13px 36px!important;border:0!important;border-radius:0!important;
+  background:linear-gradient(180deg,#fff2c4 0 48%,#56b9ed 49% 100%)!important;
+  clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%)!important;transform:rotate(24deg)!important;
+  filter:drop-shadow(0 0 3px rgba(255,255,255,.55))!important;
+}
+.thumb-qibla .thumb-orbit:after,.thumb.skill-map .thumb-orbit:after{
+  inset:13px 36px!important;border:0!important;border-radius:0!important;
+  background:rgba(255,255,255,.72)!important;clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%)!important;
+  transform:rotate(204deg) scale(.72)!important;opacity:.7!important;
+}
+@keyframes compass-turn{to{rotate:7deg}}
+
+/* Emblem editor / interactive interfaces: artboard, shield mark and vector anchor points. */
+.thumb-emblem .thumb-orbit,.thumb.skill-interface .thumb-orbit{
+  width:108px!important;height:112px!important;top:48px!important;right:18px!important;border:1px solid rgba(245,211,151,.9)!important;border-radius:10px!important;
+  background:linear-gradient(90deg,transparent 0 19px,rgba(245,211,151,.2) 20px 21px,transparent 22px),linear-gradient(0deg,transparent 0 19px,rgba(245,211,151,.2) 20px 21px,transparent 22px)!important;
+  box-shadow:inset 0 0 0 5px rgba(245,211,151,.08),0 5px 18px rgba(0,0,0,.14)!important;animation:artboard-hover 5s ease-in-out infinite alternate!important;
+}
+.thumb-emblem .thumb-orbit:before,.thumb.skill-interface .thumb-orbit:before{
+  inset:19px 31px!important;border:2px solid #f2d39a!important;border-radius:0 0 18px 18px!important;
+  background:linear-gradient(135deg,rgba(255,225,165,.22),rgba(255,225,165,.04))!important;
+  clip-path:polygon(50% 0,100% 18%,91% 72%,50% 100%,9% 72%,0 18%)!important;transform:none!important;
+}
+.thumb-emblem .thumb-orbit:after,.thumb.skill-interface .thumb-orbit:after{
+  inset:13px 25px!important;border:0!important;border-radius:0!important;
+  background:radial-gradient(circle at 50% 8%,#fff0c6 0 3px,transparent 4px),radial-gradient(circle at 6% 28%,#fff0c6 0 3px,transparent 4px),radial-gradient(circle at 94% 28%,#fff0c6 0 3px,transparent 4px),radial-gradient(circle at 50% 91%,#fff0c6 0 3px,transparent 4px)!important;
+  transform:none!important;
+}
+@keyframes artboard-hover{to{translate:0 -4px;rotate:1deg}}
+
+/* Currency tracker: readable exchange chart with bars and a rising rate line. */
+.thumb-currency .thumb-orbit{
+  width:108px!important;height:108px!important;top:50px!important;right:18px!important;border:0!important;border-bottom:2px solid rgba(182,240,210,.95)!important;border-radius:0!important;
+  background:
+    linear-gradient(to top,#6fe0b2 0 34%,transparent 35%) 4px 100%/12px 100% no-repeat,
+    linear-gradient(to top,#55c99d 0 58%,transparent 59%) 25px 100%/12px 100% no-repeat,
+    linear-gradient(to top,#80e6bd 0 46%,transparent 47%) 46px 100%/12px 100% no-repeat,
+    linear-gradient(to top,#55c99d 0 82%,transparent 83%) 67px 100%/12px 100% no-repeat,
+    linear-gradient(to top,#80e6bd 0 68%,transparent 69%) 88px 100%/12px 100% no-repeat!important;
+  box-shadow:none!important;animation:fx-bars 3.8s ease-in-out infinite alternate!important;
+}
+.thumb-currency .thumb-orbit:before{
+  inset:0!important;border:0!important;border-radius:0!important;
+  background:linear-gradient(145deg,transparent 0 18%,#ffe09b 18.5% 20%,transparent 20.5% 39%,#ffe09b 39.5% 41%,transparent 41.5% 59%,#ffe09b 59.5% 61%,transparent 61.5% 78%,#ffe09b 78.5% 80%,transparent 80.5%)!important;
+  transform:none!important;animation:fx-line 3s ease-in-out infinite alternate!important;
+}
+.thumb-currency .thumb-orbit:after{inset:0!important;border:0!important;border-radius:0!important;background:radial-gradient(circle at 19% 80%,#fff0bf 0 3px,transparent 4px),radial-gradient(circle at 40% 60%,#fff0bf 0 3px,transparent 4px),radial-gradient(circle at 60% 40%,#fff0bf 0 3px,transparent 4px),radial-gradient(circle at 80% 20%,#fff0bf 0 3px,transparent 4px)!important;transform:none!important}
+@keyframes fx-bars{to{translate:0 -3px;filter:brightness(1.2)}}
+@keyframes fx-line{to{translate:2px -3px}}
+
+/* Diagnostic assistant: a readable case panel with checks and a live signal trace. */
+.thumb-diagnostic .thumb-orbit,.thumb.skill-ai .thumb-orbit{
+  width:108px!important;height:108px!important;top:50px!important;right:18px!important;border:1px solid rgba(160,211,255,.95)!important;border-radius:10px!important;
+  background:linear-gradient(rgba(160,211,255,.68),rgba(160,211,255,.68)) 13px 18px/49px 2px no-repeat,linear-gradient(rgba(160,211,255,.35),rgba(160,211,255,.35)) 13px 31px/72px 1px no-repeat,linear-gradient(rgba(160,211,255,.35),rgba(160,211,255,.35)) 13px 43px/56px 1px no-repeat,linear-gradient(rgba(160,211,255,.35),rgba(160,211,255,.35)) 13px 55px/68px 1px no-repeat,linear-gradient(rgba(160,211,255,.35),rgba(160,211,255,.35)) 13px 67px/40px 1px no-repeat!important;
+  box-shadow:0 0 0 5px rgba(160,211,255,.09)!important;animation:diagnostic-panel 4s ease-in-out infinite alternate!important;
+}
+.thumb-diagnostic .thumb-orbit:before,.thumb.skill-ai .thumb-orbit:before{
+  inset:78px 12px 13px!important;border:0!important;border-radius:0!important;
+  background:linear-gradient(90deg,transparent 0 8%,#8ee6d0 8% 12%,transparent 12% 21%,#8ee6d0 21% 26%,transparent 26% 34%,#8ee6d0 34% 39%,transparent 39% 50%,#8ee6d0 50% 56%,transparent 56% 65%,#8ee6d0 65% 70%,transparent 70% 82%,#8ee6d0 82% 88%,transparent 88%)!important;
+  transform:none!important;animation:diagnostic-signal 1.8s ease-in-out infinite alternate!important;
+}
+.thumb-diagnostic .thumb-orbit:after,.thumb.skill-ai .thumb-orbit:after{
+  inset:12px 12px auto auto!important;width:7px;height:7px;border:0!important;border-radius:50%!important;background:#8ee6d0!important;
+  box-shadow:0 0 0 4px rgba(142,230,208,.14)!important;transform:none!important;animation:diagnostic-status 1.6s ease-in-out infinite alternate!important;
+}
+@keyframes diagnostic-panel{to{translate:0 -3px}}
+@keyframes diagnostic-signal{to{filter:brightness(1.55);transform:scaleX(.88);transform-origin:left}}
+@keyframes diagnostic-status{to{opacity:.45}}
+
+/* Lawful Trader: contained candlesticks and price trace; no enclosing square or clipped bars. */
+.thumb-trader .thumb-orbit{
+  width:108px!important;height:108px!important;top:50px!important;right:18px!important;border:0!important;border-radius:0!important;
+  background:
+    linear-gradient(#8fe3b9,#8fe3b9) 8px 18px/2px 66px no-repeat,linear-gradient(#8fe3b9,#8fe3b9) 4px 38px/10px 22px no-repeat,
+    linear-gradient(#f0c77f,#f0c77f) 29px 10px/2px 72px no-repeat,linear-gradient(#f0c77f,#f0c77f) 25px 28px/10px 30px no-repeat,
+    linear-gradient(#8fe3b9,#8fe3b9) 50px 25px/2px 62px no-repeat,linear-gradient(#8fe3b9,#8fe3b9) 46px 43px/10px 25px no-repeat,
+    linear-gradient(#f0c77f,#f0c77f) 71px 7px/2px 80px no-repeat,linear-gradient(#f0c77f,#f0c77f) 67px 25px/10px 34px no-repeat,
+    linear-gradient(#8fe3b9,#8fe3b9) 92px 15px/2px 70px no-repeat,linear-gradient(#8fe3b9,#8fe3b9) 88px 34px/10px 26px no-repeat!important;
+  box-shadow:none!important;animation:candle-rise 3.4s ease-in-out infinite alternate!important;
+}
+.thumb-trader .thumb-orbit:before{
+  inset:0!important;border:0!important;border-radius:0!important;
+  background:linear-gradient(145deg,transparent 0 20%,rgba(255,225,157,.95) 20.5% 22%,transparent 22.5% 40%,rgba(255,225,157,.95) 40.5% 42%,transparent 42.5% 59%,rgba(255,225,157,.95) 59.5% 61%,transparent 61.5% 78%,rgba(255,225,157,.95) 78.5% 80%,transparent 80.5%)!important;
+  transform:none!important;animation:candle-trend 3.6s ease-in-out infinite alternate!important;
+}
+.thumb-trader .thumb-orbit:after{display:none!important}
+@keyframes candle-rise{to{translate:0 -3px;filter:brightness(1.15)}}
+@keyframes candle-trend{to{translate:2px -3px}}
+
+/* System Config: three clear settings sliders and toggles, not an abstract node graph. */
+.thumb-system .thumb-orbit{
+  width:108px!important;height:108px!important;top:50px!important;right:18px!important;border:1px solid rgba(207,220,244,.8)!important;border-radius:10px!important;
+  background:linear-gradient(rgba(207,220,244,.4),rgba(207,220,244,.4)) 12px 30px/82px 3px no-repeat,linear-gradient(rgba(207,220,244,.4),rgba(207,220,244,.4)) 12px 54px/82px 3px no-repeat,linear-gradient(rgba(207,220,244,.4),rgba(207,220,244,.4)) 12px 78px/82px 3px no-repeat!important;
+  box-shadow:inset 0 0 0 5px rgba(207,220,244,.06)!important;animation:config-panel 5s ease-in-out infinite alternate!important;
+}
+.thumb-system .thumb-orbit:before{
+  inset:0!important;border:0!important;border-radius:0!important;
+  background:radial-gradient(circle,#bde5ff 0 6px,rgba(189,229,255,.2) 7px 9px,transparent 10px) 24px 23px/20px 20px no-repeat,radial-gradient(circle,#bde5ff 0 6px,rgba(189,229,255,.2) 7px 9px,transparent 10px) 64px 47px/20px 20px no-repeat,radial-gradient(circle,#bde5ff 0 6px,rgba(189,229,255,.2) 7px 9px,transparent 10px) 39px 71px/20px 20px no-repeat!important;
+  transform:none!important;animation:config-controls 3s ease-in-out infinite alternate!important;
+}
+.thumb-system .thumb-orbit:after{display:none!important}
+@keyframes config-panel{to{translate:0 -3px}}
+@keyframes config-controls{to{filter:brightness(1.35)}}
+
+/* Track 2 Watch: monitoring timeline with active status pulses, not a radar disc. */
+.thumb-track2 .thumb-orbit,.thumb.skill-track2 .thumb-orbit{
+  width:108px!important;height:108px!important;top:50px!important;right:18px!important;border:1px solid rgba(163,215,250,.82)!important;border-radius:10px!important;
+  background:linear-gradient(rgba(163,215,250,.38),rgba(163,215,250,.38)) 12px 26px/84px 1px no-repeat,linear-gradient(rgba(163,215,250,.38),rgba(163,215,250,.38)) 12px 53px/84px 1px no-repeat,linear-gradient(rgba(163,215,250,.38),rgba(163,215,250,.38)) 12px 80px/84px 1px no-repeat,radial-gradient(circle,#9fe7d1 0 4px,transparent 5px) 19px 22px/10px 10px no-repeat,radial-gradient(circle,#9fe7d1 0 4px,transparent 5px) 58px 49px/10px 10px no-repeat,radial-gradient(circle,#9fe7d1 0 4px,transparent 5px) 83px 76px/10px 10px no-repeat!important;
+  box-shadow:0 0 0 5px rgba(163,215,250,.07)!important;animation:watch-pulse 3.2s ease-in-out infinite alternate!important;
+}
+.thumb-track2 .thumb-orbit:before,.thumb.skill-track2 .thumb-orbit:before{
+  inset:0!important;border:0!important;border-radius:0!important;
+  background:linear-gradient(90deg,transparent 0 18%,rgba(159,231,209,.85) 18.5% 20%,transparent 20.5% 55%,rgba(159,231,209,.85) 55.5% 57%,transparent 57.5%)!important;
+  transform:none!important;animation:watch-scan 2.4s ease-in-out infinite alternate!important;
+}
+.thumb-track2 .thumb-orbit:after,.thumb.skill-track2 .thumb-orbit:after{display:none!important}
+@keyframes watch-pulse{to{filter:brightness(1.2);translate:0 -2px}}
+@keyframes watch-scan{to{translate:4px 0;opacity:.55}}
+
+/* Track 1 OSS Plan: a clear milestone path and checked contribution stages. */
+.thumb-track1 .thumb-orbit,.thumb.skill-track1 .thumb-orbit{
+  width:108px!important;height:108px!important;top:50px!important;right:18px!important;border:0!important;border-radius:0!important;
+  background:linear-gradient(90deg,rgba(240,211,158,.75),rgba(240,211,158,.75)) 15px 18px/2px 76px no-repeat,linear-gradient(rgba(240,211,158,.65),rgba(240,211,158,.65)) 16px 23px/74px 1px no-repeat,linear-gradient(rgba(240,211,158,.5),rgba(240,211,158,.5)) 16px 49px/61px 1px no-repeat,linear-gradient(rgba(240,211,158,.5),rgba(240,211,158,.5)) 16px 75px/70px 1px no-repeat!important;
+  box-shadow:none!important;animation:roadmap-drift 4.2s ease-in-out infinite alternate!important;
+}
+.thumb-track1 .thumb-orbit:before,.thumb.skill-track1 .thumb-orbit:before{
+  inset:0!important;border:0!important;border-radius:0!important;
+  background:radial-gradient(circle,#a9edc9 0 5px,transparent 6px) 9px 17px/14px 14px no-repeat,radial-gradient(circle,#a9edc9 0 5px,transparent 6px) 9px 43px/14px 14px no-repeat,radial-gradient(circle,#a9edc9 0 5px,transparent 6px) 9px 69px/14px 14px no-repeat!important;
+  transform:none!important;animation:roadmap-check 2.8s ease-in-out infinite alternate!important;
+}
+.thumb-track1 .thumb-orbit:after,.thumb.skill-track1 .thumb-orbit:after{display:none!important}
+@keyframes roadmap-drift{to{translate:0 -3px}}
+@keyframes roadmap-check{to{filter:brightness(1.4)}}
+
+/* Stability: an equilibrium response settling along a clear phase trace. */
+.thumb-stability .thumb-orbit,.thumb.skill-stability .thumb-orbit{
+  width:108px!important;height:108px!important;top:50px!important;right:18px!important;border:1px solid rgba(255,211,151,.85)!important;border-radius:50%!important;
+  background:repeating-radial-gradient(ellipse at 28% 50%,transparent 0 10px,rgba(255,211,151,.62) 11px 12px,transparent 13px 19px)!important;
+  box-shadow:0 0 0 5px rgba(255,211,151,.08)!important;animation:stability-settle 4.2s ease-in-out infinite alternate!important;
+}
+.thumb-stability .thumb-orbit:before,.thumb.skill-stability .thumb-orbit:before{
+  inset:8px!important;border:0!important;border-radius:50%!important;
+  background:linear-gradient(145deg,transparent 0 46%,#ffe2b0 47% 49%,transparent 50%)!important;transform:none!important;
+}
+.thumb-stability .thumb-orbit:after,.thumb.skill-stability .thumb-orbit:after{inset:46px 46px!important;border:0!important;border-radius:50%!important;background:#fff0cb!important;transform:none!important;box-shadow:0 0 0 5px rgba(255,224,167,.14)!important}
+@keyframes stability-settle{to{scale:.94;filter:brightness(1.18)}}
+
+/* Wave dynamics: broad wavefronts fully contained in the tile. */
+.thumb-waves .thumb-orbit,.thumb.skill-waves .thumb-orbit{
+  width:108px!important;height:108px!important;top:50px!important;right:18px!important;border:1px solid rgba(133,226,239,.82)!important;border-radius:50%!important;
+  background:repeating-radial-gradient(ellipse at 0% 50%,transparent 0 9px,rgba(133,226,239,.78) 10px 11px,transparent 12px 18px)!important;
+  box-shadow:0 0 0 6px rgba(133,226,239,.08)!important;animation:wavefront-expand 4.8s ease-in-out infinite alternate!important;
+}
+.thumb-waves .thumb-orbit:before,.thumb.skill-waves .thumb-orbit:before{inset:12px!important;border:1px solid rgba(133,226,239,.55)!important;border-radius:50%!important;transform:none!important}
+.thumb-waves .thumb-orbit:after,.thumb.skill-waves .thumb-orbit:after{inset:28px!important;border:1px solid rgba(133,226,239,.6)!important;border-radius:50%!important;transform:none!important}
+@keyframes wavefront-expand{to{scale:1.06;filter:brightness(1.18)}}
+
+/* Nonlinear systems: a bifurcation-style branch diagram with a visible split. */
+.thumb-nonlinear .thumb-orbit,.thumb.skill-nonlinear .thumb-orbit{
+  width:108px!important;height:108px!important;top:50px!important;right:18px!important;border:0!important;border-left:2px solid rgba(220,178,241,.8)!important;border-bottom:2px solid rgba(220,178,241,.8)!important;border-radius:0!important;
+  background:linear-gradient(150deg,transparent 0 46%,rgba(220,178,241,.95) 47% 49%,transparent 50%),linear-gradient(30deg,transparent 0 46%,rgba(220,178,241,.9) 47% 49%,transparent 50%),linear-gradient(90deg,transparent 0 49%,rgba(220,178,241,.28) 49.5% 50.5%,transparent 51%)!important;
+  box-shadow:none!important;animation:bifurcation-shift 4.4s ease-in-out infinite alternate!important;
+}
+.thumb-nonlinear .thumb-orbit:before,.thumb.skill-nonlinear .thumb-orbit:before{inset:0!important;border:0!important;border-radius:0!important;background:radial-gradient(circle at 50% 50%,#f5ddff 0 4px,transparent 5px)!important;transform:none!important}
+.thumb-nonlinear .thumb-orbit:after,.thumb.skill-nonlinear .thumb-orbit:after{display:none!important}
+@keyframes bifurcation-shift{to{translate:2px -2px;filter:brightness(1.18)}}
 
 </style></head><body><p class="back"><a href="../">← Back to CV home</a></p><p class="eyebrow">Skills demonstrated through project work</p><h1>Technical Skills</h1><p class="intro">A practical skills overview, connecting tools and methods to examples in the software, computational research and automation repositories.</p>
 <h2>Web development &amp; front-end engineering</h2><p>HTML5, semantic markup, accessibility, CSS3, responsive layouts, modern CSS, cross-browser compatibility, JavaScript, asynchronous programming, React and TypeScript.</p><div class="grid">
@@ -414,15 +595,6 @@
         openPrompt(tile);
       }
     });
-    var flowLayer=document.createElement('div');
-    flowLayer.className='thumb-flow';
-    flowLayer.setAttribute('aria-hidden','true');
-    var flowA=document.createElement('i');
-    var flowB=document.createElement('i');
-    flowLayer.appendChild(flowA);
-    flowLayer.appendChild(flowB);
-    var orbit=tile.querySelector('.thumb-orbit');
-    tile.insertBefore(flowLayer,orbit||tile.firstChild);
     tile.classList.add('scroll-tile');
   });
   var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
